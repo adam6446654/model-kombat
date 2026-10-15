@@ -211,11 +211,11 @@ same checkpoint for scheduled evaluation and continued training; no reset.
 ## Cloud continuation supervisor
 
 Started: 2026-10-15T21:40:04.940829+05:00
-Updated: 2026-10-16T01:27:55.342996+05:00
+Updated: 2026-10-16T01:33:27.351800+05:00
 State: training chunk completed
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
-Checkpoint: ppo2 iteration 366 (original handoff iteration 112)
+Checkpoint: ppo2 iteration 376 (original handoff iteration 112)
 Private preservation branch: cloud/ppo2-20261015-2014
 Remote uploads enabled: True
 
