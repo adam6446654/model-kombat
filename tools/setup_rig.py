@@ -9,6 +9,7 @@ this project folder:
 or point MK_ROM at "Street Fighter II Turbo (U).smc".
 """
 import hashlib
+import copy
 import os
 import subprocess
 import sys
@@ -42,7 +43,23 @@ def main():
     if name.endswith('.zip'):
         zipfile.ZipFile(path).extractall(dest)
     else:
-        tarfile.open(path).extractall(dest)
+        # The official Linux tarball has one versioned directory; the Windows
+        # ZIP is flat. Strip that wrapper so rig.EMU resolves on either platform.
+        with tarfile.open(path) as archive:
+            members = archive.getmembers()
+            launcher = next(m.name for m in members if m.name.endswith('/EmuHawkMono.sh'))
+            prefix = launcher.rsplit('/', 1)[0] + '/'
+            flattened = []
+            for member in members:
+                if member.name.rstrip('/') == prefix.rstrip('/'):
+                    continue
+                if not member.name.startswith(prefix):
+                    sys.exit('Unexpected layout in the verified Linux archive: ' + member.name)
+                member = copy.copy(member)
+                member.name = member.name[len(prefix):]
+                flattened.append(member)
+            kwargs = {'filter': 'data'} if hasattr(tarfile, 'data_filter') else {}
+            archive.extractall(dest, members=flattened, **kwargs)
         for root, _, files in os.walk(dest):
             for f in files:
                 if f.endswith('.sh'):

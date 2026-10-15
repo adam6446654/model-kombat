@@ -27,3 +27,21 @@ The bounded resume helper reserves the final hour for evaluation.
 Record any further changes, training failures and fixes here. Machine/session
 times and iteration changes are appended to rig/models/cloud_sessions.jsonl by
 the training wrapper. No new training sessions have been started during setup.
+
+Initial Ubuntu readiness check found that the official Linux archive wraps its
+files in BizHawk-2.11.1-linux-x64/. The setup helper now strips that directory
+during extraction so the existing rig path rig/BizHawk/EmuHawkMono.sh resolves.
+The Windows ZIP layout and all gameplay/agent code are unchanged. Local original
+gates passed (zero valid-state fallbacks, p99 0.847 ms); compliance scan: zero hits.
+
+<!-- cloud-package-state -->
+## Latest packaged state
+
+Packaged: 2026-10-15T19:55:59.944541+05:00
+Machine: Windows-11-10.0.26200-SP0
+Available CPUs: 12
+ppo2 iteration: 112
+
+No cloud training sessions recorded.
+
+No new evaluation report; no top-three ranking claimed.
