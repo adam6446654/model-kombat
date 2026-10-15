@@ -97,8 +97,8 @@ that branch; no public publication or model deployment is authorized.
 ## Cloud continuation supervisor
 
 Started: 2026-10-15T20:27:39.020159+05:00
-Updated: 2026-10-15T20:44:57.936738+05:00
-State: training chunk completed
+Updated: 2026-10-15T20:44:59.741329+05:00
+State: stopped by request
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
 Checkpoint: ppo2 iteration 162 (original handoff iteration 112)
@@ -122,10 +122,10 @@ remains active. A future task must restore the saved private branch checkpoint.
 <!-- cloud-package-state -->
 ## Latest packaged state
 
-Packaged: 2026-10-15T20:27:35.928692+05:00
+Packaged: 2026-10-15T20:44:59.770077+05:00
 Machine: Linux-6.18.44-x86_64-with-glibc2.41
 Available CPUs: 4
-ppo2 iteration: 132
+ppo2 iteration: 162
 
 Session start/stop times and interruptions: rig/models/cloud_sessions.jsonl
 
