@@ -146,15 +146,26 @@ finite/bounded. Checkpoint and initial-opponent-table backups were verified.
 No candidate ranking is claimed: the superseded report test was cancelled by
 the final-file replacement; the full final-version report remains scheduled.
 
+## Execution interruption observed at 2026-10-15T21:18:33.168210+05:00
+
+The training supervisor and wrapper disappeared after the last update at
+2026-10-15 21:12:33 PKT. Reconnecting to the prior execution session reported
+exec-server transport disconnected. The exact stop cause/time is unknown; no
+Python application error was logged. The local checkpoint at iteration 185
+and its opponent statistics passed integrity/finite-value checks. Iteration
+182 had already been pushed. Removed only the verified dead job lock and
+recorded the interrupted session before attempting recovery. A stale status
+file alone is not live-process evidence.
+
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
-Started: 2026-10-15T21:05:30.494553+05:00
-Updated: 2026-10-15T21:10:52.190512+05:00
-State: training chunk completed
+Started: 2026-10-15T20:12:41.032389+05:00
+Updated: 2026-10-15T21:19:47.867824+05:00
+State: checkpoint 185 recovered after execution-session loss
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
-Checkpoint: ppo2 iteration 182 (original handoff iteration 112)
+Checkpoint: ppo2 iteration 185 (original handoff iteration 112)
 Private preservation branch: cloud/ppo2-20261015-2014
 Remote uploads enabled: True
 
