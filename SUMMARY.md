@@ -87,15 +87,21 @@ rollouts appeared in this run. Snapshot ppo2_it120.py was written; the checkpoin
 contains finite values and updated policy arrays. These are training metrics,
 not a new candidate evaluation or ranking. No top-three claim is made yet.
 
+The user explicitly approved saving newly trained checkpoints, model snapshots,
+logs, backups and evaluation reports to this private repository throughout the
+run. The initial iteration-122 preservation commit (3f4c3c3) was pushed to the
+private cloud/ppo2-20261015-2014 branch. Subsequent remote saves are restricted to
+that branch; no public publication or model deployment is authorized.
+
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
-Started: 2026-10-15T20:12:41.032389+05:00
-Updated: 2026-10-15T20:20:29.653455+05:00
-State: initial training chunk completed; saved locally
+Started: 2026-10-15T20:20:55.309780+05:00
+Updated: 2026-10-15T20:27:08.597295+05:00
+State: training chunk completed
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
-Checkpoint: ppo2 iteration 122 (original handoff iteration 112)
+Checkpoint: ppo2 iteration 132 (original handoff iteration 112)
 Private preservation branch: cloud/ppo2-20261015-2014
 Remote uploads enabled: False
 
