@@ -96,14 +96,14 @@ that branch; no public publication or model deployment is authorized.
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
-Started: 2026-10-15T20:20:55.309780+05:00
-Updated: 2026-10-15T20:27:08.625987+05:00
-State: stopped by request
+Started: 2026-10-15T20:12:41.032389+05:00
+Updated: 2026-10-15T20:27:35.889643+05:00
+State: continuing training; remote saves authorized
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
 Checkpoint: ppo2 iteration 132 (original handoff iteration 112)
 Private preservation branch: cloud/ppo2-20261015-2014
-Remote uploads enabled: False
+Remote uploads enabled: True
 
 The first run resumed without --fresh. Subsequent runs use the existing
 tools/cloud_run.py in 10-iteration chunks, committing each completed chunk
@@ -122,7 +122,7 @@ remains active. A future task must restore the saved private branch checkpoint.
 <!-- cloud-package-state -->
 ## Latest packaged state
 
-Packaged: 2026-10-15T20:27:08.666341+05:00
+Packaged: 2026-10-15T20:27:35.928692+05:00
 Machine: Linux-6.18.44-x86_64-with-glibc2.41
 Available CPUs: 4
 ppo2 iteration: 132
