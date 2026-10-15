@@ -149,12 +149,12 @@ the final-file replacement; the full final-version report remains scheduled.
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
-Started: 2026-10-15T20:12:41.032389+05:00
-Updated: 2026-10-15T21:05:28.298638+05:00
-State: final 20:52 handoff validated; continuing training
+Started: 2026-10-15T21:05:30.494553+05:00
+Updated: 2026-10-15T21:10:52.190512+05:00
+State: training chunk completed
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
-Checkpoint: ppo2 iteration 172 (original handoff iteration 112)
+Checkpoint: ppo2 iteration 182 (original handoff iteration 112)
 Private preservation branch: cloud/ppo2-20261015-2014
 Remote uploads enabled: True
 
