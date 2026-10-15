@@ -211,8 +211,8 @@ same checkpoint for scheduled evaluation and continued training; no reset.
 ## Cloud continuation supervisor
 
 Started: 2026-10-15T21:40:04.940829+05:00
-Updated: 2026-10-15T23:38:09.806457+05:00
-State: training chunk completed
+Updated: 2026-10-16T00:59:53.196312+05:00
+State: periodic evaluation completed
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
 Checkpoint: ppo2 iteration 316 (original handoff iteration 112)
@@ -238,38 +238,41 @@ remains active. A future task must restore the saved private branch checkpoint.
 <!-- cloud-package-state -->
 ## Latest packaged state
 
-Packaged: 2026-10-15T22:43:06.121172+05:00
+Packaged: 2026-10-16T00:59:53.232429+05:00
 Machine: Linux-6.18.44-x86_64-with-glibc2.41
 Available CPUs: 4
-ppo2 iteration: 216
+ppo2 iteration: 316
 
 Session start/stop times and interruptions: rig/models/cloud_sessions.jsonl
 
-Cloud PPO time: 33.8 seconds/iteration across 104 updates; latest ten: 33.5 seconds/iteration.
+Cloud PPO time: 33.3 seconds/iteration across 204 updates; latest ten: 36.2 seconds/iteration.
 
 Latest hardest-opponent observations:
 
-16:23:54 ppo2 hardest opponents: cpu_c11:none 16%, cpu_c9:none 19%, snap=models/ppo2_it140.py 19%, cpu_c8:none 20%, vs_ryu_ryu:student 23%
-16:29:23 ppo2 hardest opponents: cpu_c9:none 8%, vs_ryu_ryu:student 12%, cpu_c11:none 13%, snap=models/ppo2_it140.py 19%, cpu_c1:none 26%
-16:36:29 ppo2 hardest opponents: cpu_c9:none 3%, cpu_c11:none 8%, cpu_c8:none 11%, snap=models/ppo2_it170.py 14%, snap=models/ppo2_it140.py 19%
+18:22:52 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c1:none 3%, vs_ryu_ryu:student 10%, cpu_c11:none 11%, cpu4_c9:none 11%
+18:28:47 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c3:none 10%, cpu_c6:none 10%, cpu_c9:none 11%, snap=models/ppo2_it140.py 19%
+18:34:31 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c6:none 8%, cpu_c9:none 9%, cpu4_c9:none 11%, snap=models/ppo2_it140.py 19%
 
-Latest report: rig/models/report_20261015_224305.md
+Latest report: rig/models/report_20261016_005952.md
 
 | rank | model | score | league | hardest CPU | default CPU |
 |---|---|---|---|---|---|
-| 1 | ppo2_it190 | 0.646 | 30/48 | 11/24 | 21/24 |
-| 2 | ppo2_it060 | 0.615 | 28/48 | 10/24 | 21/24 |
-| 3 | ppo2_it200 | 0.604 | 28/48 | 10/24 | 20/24 |
-| 4 | ppo2_it210 | 0.594 | 27/48 | 10/24 | 20/24 |
-| 5 | ppo2_it020 | 0.573 | 20/48 | 17/24 | 18/24 |
-| 6 | w_dg2_64 | 0.531 | 20/48 | 10/24 | 21/24 |
+| 1 | ppo2_it290 | 0.699 | 41/56 | 11/24 | 21/24 |
+| 2 | ppo2_it190 | 0.655 | 36/56 | 11/24 | 21/24 |
+| 3 | ppo2_it310 | 0.646 | 35/56 | 12/24 | 20/24 |
+| 4 | ppo2_it060 | 0.573 | 28/56 | 10/24 | 21/24 |
+| 5 | ppo2_it300 | 0.567 | 32/56 | 7/24 | 20/24 |
+| 6 | ppo2_it020 | 0.552 | 21/56 | 17/24 | 18/24 |
+| 7 | w_dg2_64 | 0.493 | 19/56 | 10/24 | 21/24 |
 
-Top three: ppo2_it190, ppo2_it060, ppo2_it200
+Top three: ppo2_it290, ppo2_it190, ppo2_it310
 
-ppo2_it190 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 30/48 vs 20/48; hardest CPU 11/24 vs 17/24.
+ppo2_it290 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 41/56 vs 21/56; hardest CPU 11/24 vs 17/24.
 
-ppo2_it060 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 28/48 vs 20/48; hardest CPU 10/24 vs 17/24.
+ppo2_it190 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 36/56 vs 21/56; hardest CPU 11/24 vs 17/24.
 
-ppo2_it200 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 28/48 vs 20/48; hardest CPU 10/24 vs 17/24.
+ppo2_it310 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 35/56 vs 21/56; hardest CPU 12/24 vs 17/24.
 
-ppo2_it210 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 27/48 vs 20/48; hardest CPU 10/24 vs 17/24.
+ppo2_it060 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 28/56 vs 21/56; hardest CPU 10/24 vs 17/24.
+
+ppo2_it300 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 32/56 vs 21/56; hardest CPU 7/24 vs 17/24.
