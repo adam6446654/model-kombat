@@ -1,0 +1,7 @@
+10-14 20:15 watching ppo2 snapshots every 30 iterations; champion models/ppo2_it020.py (default CPU 9/12)
+10-14 20:26 models/ppo2_it030.py vs champion models/ppo2_it020.py: 12-4, default CPU 8/12 (champion 9) -> PROMOTE
+10-14 20:30 deployed models/ppo2_it030.py to mk/policy_weights.py
+10-14 20:41 models/ppo2_it060.py vs champion models/ppo2_it030.py: 9-7, default CPU 10/12 (champion 8) -> PROMOTE
+10-14 20:44 deployed models/ppo2_it060.py to mk/policy_weights.py
+10-14 21:09 models/ppo2_it090.py vs champion models/ppo2_it060.py: 7-9, default CPU 11/12 (champion 10) -> keep
+10-15 12:30 watching ppo2 snapshots every 30 iterations; champion models/ppo2_it060.py (default CPU 10/12)

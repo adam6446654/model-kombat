@@ -1,0 +1,2647 @@
+
+==================== TYPE BizHawk.Client.EmuHawk.GyroscopeBot
+  FIELD DialogTitle  (const)
+  FIELD _currentFileName
+  FIELD _isBotting
+  FIELD _replayMode
+  FIELD _lastRom
+  FIELD _dontUpdateValues
+  FIELD _currentDomain
+  FIELD _bigEndian
+  FIELD _dataSize
+  FIELD _wins
+  FIELD _losses
+  FIELD _p2_wins
+  FIELD _p2_losses
+  FIELD _lastResult
+  FIELD _winsToLosses
+  FIELD _p2_winsToLosses
+  FIELD _totalGames
+  FIELD _OSDMessageTimeInSeconds
+  FIELD _post_round_wait_time
+  FIELD game_in_progress
+  FIELD _logGenerator
+  FIELD client
+  FIELD client_p2
+  FIELD <Emulator>k__BackingField
+  FIELD <StatableCore>k__BackingField
+  FIELD <MemoryDomains>k__BackingField
+  FIELD <Settings>k__BackingField
+  FIELD components
+  FIELD BotMenu
+  FIELD FileSubMenu
+  FIELD ExitMenuItem
+  FIELD RunBtn
+  FIELD toolStripSeparator1
+  FIELD BotStatusStrip
+  FIELD label1
+  FIELD label2
+  FIELD AttemptsLabel
+  FIELD FramesLabel
+  FIELD OptionsSubMenu
+  FIELD label6
+  FIELD label5
+  FIELD label4
+  FIELD label3
+  FIELD StopBtn
+  FIELD label8
+  FIELD label11
+  FIELD label10
+  FIELD label16
+  FIELD label15
+  FIELD label14
+  FIELD label13
+  FIELD toolStripSeparator2
+  FIELD MessageLabel
+  FIELD ControlGroupBox
+  FIELD TurboWhileBottingMenuItem
+  FIELD MemoryDomainsMenuItem
+  FIELD toolStripSeparator3
+  FIELD panel2
+  FIELD StatsContextMenu
+  FIELD ClearStatsContextMenuItem
+  FIELD BotStatusButton
+  FIELD BigEndianMenuItem
+  FIELD toolStripSeparator4
+  FIELD DataSizeMenuItem
+  FIELD _1ByteMenuItem
+  FIELD _2ByteMenuItem
+  FIELD _4ByteMenuItem
+  FIELD panel6
+  FIELD label12
+  FIELD label7
+  FIELD panel5
+  FIELD panel3
+
+  ---- METHOD GyroscopeBot::get_CurrentFileName  rva=85164
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentFileName
+    IL_0007 stloc.0 
+    IL_0008 br.s -> IL_000a
+    IL_000a ldloc.0 
+    IL_000b ret 
+
+  ---- METHOD GyroscopeBot::set_CurrentFileName  rva=8517c
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldarg.1 
+    IL_0003 stfld GyroscopeBot::_currentFileName
+    IL_0008 ldarg.0 
+    IL_0009 ldfld GyroscopeBot::_currentFileName
+    IL_000e call String::IsNullOrWhiteSpace
+    IL_0013 ldc.i4.0 
+    IL_0014 ceq 
+    IL_0016 stloc.0 
+    IL_0017 ldloc.0 
+    IL_0018 brfalse.s -> IL_003a
+    IL_001a nop 
+    IL_001b ldarg.0 
+    IL_001c ldstr "Gyroscope Bot - "
+    IL_0021 ldarg.0 
+    IL_0022 ldfld GyroscopeBot::_currentFileName
+    IL_0027 call Path::GetFileNameWithoutExtension
+    IL_002c call String::Concat
+    IL_0031 callvirt Control::set_Text
+    IL_0036 nop 
+    IL_0037 nop 
+    IL_0038 br.s -> IL_0048
+    IL_003a nop 
+    IL_003b ldarg.0 
+    IL_003c ldstr "Gyroscope Bot"
+    IL_0041 callvirt Control::set_Text
+    IL_0046 nop 
+    IL_0047 nop 
+    IL_0048 ret 
+
+  ---- METHOD GyroscopeBot::get_Emulator  rva=851d1
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot::<Emulator>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::set_Emulator  rva=851d9
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot::<Emulator>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot::get_StatableCore  rva=851e2
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot::<StatableCore>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::set_StatableCore  rva=851ea
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot::<StatableCore>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot::get_MemoryDomains  rva=851f3
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot::<MemoryDomains>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::set_MemoryDomains  rva=851fb
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot::<MemoryDomains>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot::get_Settings  rva=85204
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot::<Settings>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::set_Settings  rva=8520c
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot::<Settings>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot::CreateTCPClient  rva=85218
+    IL_0000 nop 
+    IL_0001 ldarg.1 
+    IL_0002 ldarg.2 
+    IL_0003 newobj TcpClient::.ctor
+    IL_0008 stloc.0 
+    IL_0009 br.s -> IL_000b
+    IL_000b ldloc.0 
+    IL_000c ret 
+
+  ---- METHOD GyroscopeBot::SendEmulatorGameStateToController  rva=85234
+    IL_0000 nop 
+    IL_0001 newobj GyroscopeBot+ControllerCommand::.ctor
+    IL_0006 stloc.0 
+    IL_0007 nop 
+    IL_0008 ldarg.1 
+    IL_0009 callvirt TcpClient::GetStream
+    IL_000e stloc.1 
+    IL_000f ldc.i4 1024 (0x400)
+    IL_0014 newarr Byte
+    IL_0019 stloc.2 
+    IL_001a ldarg.0 
+    IL_001b call GyroscopeBot::GetCurrentState
+    IL_0020 stloc.3 
+    IL_0021 ldloc.3 
+    IL_0022 call JsonConvert::SerializeObject
+    IL_0027 stloc.s 4
+    IL_0029 call Encoding::get_ASCII
+    IL_002e ldloc.s 4
+    IL_0030 callvirt Encoding::GetBytes
+    IL_0035 stloc.s 5
+    IL_0037 ldloc.1 
+    IL_0038 ldloc.s 5
+    IL_003a ldc.i4.0 
+    IL_003b ldloc.s 5
+    IL_003d ldlen 
+    IL_003e conv.i4 
+    IL_003f callvirt Stream::Write
+    IL_0044 nop 
+    IL_0045 newobj StringBuilder::.ctor
+    IL_004a stloc.s 6
+    IL_004c ldloc.1 
+    IL_004d callvirt Stream::get_CanRead
+    IL_0052 stloc.s 7
+    IL_0054 ldloc.s 7
+    IL_0056 brfalse.s -> IL_00a2
+    IL_0058 nop 
+    IL_0059 ldc.i4 1024 (0x400)
+    IL_005e newarr Byte
+    IL_0063 stloc.s 8
+    IL_0065 ldc.i4.0 
+    IL_0066 stloc.s 9
+    IL_0068 nop 
+    IL_0069 ldloc.1 
+    IL_006a ldloc.s 8
+    IL_006c ldc.i4.0 
+    IL_006d ldloc.s 8
+    IL_006f ldlen 
+    IL_0070 conv.i4 
+    IL_0071 callvirt Stream::Read
+    IL_0076 stloc.s 9
+    IL_0078 ldloc.s 6
+    IL_007a ldstr "{0}"
+    IL_007f call Encoding::get_ASCII
+    IL_0084 ldloc.s 8
+    IL_0086 ldc.i4.0 
+    IL_0087 ldloc.s 9
+    IL_0089 callvirt Encoding::GetString
+    IL_008e callvirt StringBuilder::AppendFormat
+    IL_0093 pop 
+    IL_0094 nop 
+    IL_0095 ldloc.1 
+    IL_0096 callvirt NetworkStream::get_DataAvailable
+    IL_009b stloc.s 10
+    IL_009d ldloc.s 10
+    IL_009f brtrue.s -> IL_0068
+    IL_00a1 nop 
+    IL_00a2 ldloc.s 6
+    IL_00a4 callvirt Object::ToString
+    IL_00a9 call JsonConvert::DeserializeObject<>
+    IL_00ae stloc.0 
+    IL_00af nop 
+    IL_00b0 leave.s -> IL_010c
+    IL_00b2 stloc.s 11
+    IL_00b4 nop 
+    IL_00b5 ldloc.0 
+    IL_00b6 ldstr "__err__"
+    IL_00bb ldloc.s 11
+    IL_00bd callvirt Object::ToString
+    IL_00c2 call String::Concat
+    IL_00c7 callvirt GyroscopeBot+ControllerCommand::set_type
+    IL_00cc nop 
+    IL_00cd nop 
+    IL_00ce leave.s -> IL_010c
+    IL_00d0 stloc.s 12
+    IL_00d2 nop 
+    IL_00d3 ldloc.0 
+    IL_00d4 ldstr "__err__"
+    IL_00d9 ldloc.s 12
+    IL_00db callvirt Object::ToString
+    IL_00e0 call String::Concat
+    IL_00e5 callvirt GyroscopeBot+ControllerCommand::set_type
+    IL_00ea nop 
+    IL_00eb nop 
+    IL_00ec leave.s -> IL_010c
+    IL_00ee stloc.s 13
+    IL_00f0 nop 
+    IL_00f1 ldloc.0 
+    IL_00f2 ldstr "__err__"
+    IL_00f7 ldloc.s 13
+    IL_00f9 callvirt Object::ToString
+    IL_00fe call String::Concat
+    IL_0103 callvirt GyroscopeBot+ControllerCommand::set_type
+    IL_0108 nop 
+    IL_0109 nop 
+    IL_010a leave.s -> IL_010c
+    IL_010c ldloc.0 
+    IL_010d stloc.s 14
+    IL_010f br.s -> IL_0111
+    IL_0111 ldloc.s 14
+    IL_0113 ret 
+
+  ---- METHOD GyroscopeBot::.ctor  rva=8537c
+    IL_0000 ldarg.0 
+    IL_0001 ldstr ""
+    IL_0006 stfld GyroscopeBot::_currentFileName
+    IL_000b ldarg.0 
+    IL_000c ldc.i4.0 
+    IL_000d stfld GyroscopeBot::_isBotting
+    IL_0012 ldarg.0 
+    IL_0013 ldc.i4.0 
+    IL_0014 stfld GyroscopeBot::_replayMode
+    IL_0019 ldarg.0 
+    IL_001a ldstr ""
+    IL_001f stfld GyroscopeBot::_lastRom
+    IL_0024 ldarg.0 
+    IL_0025 ldc.i4.0 
+    IL_0026 stfld GyroscopeBot::_dontUpdateValues
+    IL_002b ldarg.0 
+    IL_002c ldc.i4.0 
+    IL_002d stfld GyroscopeBot::_wins
+    IL_0032 ldarg.0 
+    IL_0033 ldc.i4.0 
+    IL_0034 stfld GyroscopeBot::_losses
+    IL_0039 ldarg.0 
+    IL_003a ldc.i4.0 
+    IL_003b stfld GyroscopeBot::_p2_wins
+    IL_0040 ldarg.0 
+    IL_0041 ldc.i4.0 
+    IL_0042 stfld GyroscopeBot::_p2_losses
+    IL_0047 ldarg.0 
+    IL_0048 ldstr "Unknown"
+    IL_004d stfld GyroscopeBot::_lastResult
+    IL_0052 ldarg.0 
+    IL_0053 ldc.r4 0
+    IL_0058 stfld GyroscopeBot::_winsToLosses
+    IL_005d ldarg.0 
+    IL_005e ldc.r4 0
+    IL_0063 stfld GyroscopeBot::_p2_winsToLosses
+    IL_0068 ldarg.0 
+    IL_0069 ldc.i4.0 
+    IL_006a stfld GyroscopeBot::_totalGames
+    IL_006f ldarg.0 
+    IL_0070 ldc.i4.s 15
+    IL_0072 stfld GyroscopeBot::_OSDMessageTimeInSeconds
+    IL_0077 ldarg.0 
+    IL_0078 ldc.i4.0 
+    IL_0079 stfld GyroscopeBot::_post_round_wait_time
+    IL_007e ldarg.0 
+    IL_007f ldc.i4.0 
+    IL_0080 stfld GyroscopeBot::game_in_progress
+    IL_0085 ldarg.0 
+    IL_0086 ldnull 
+    IL_0087 stfld GyroscopeBot::components
+    IL_008c ldarg.0 
+    IL_008d call ToolFormBase::.ctor
+    IL_0092 nop 
+    IL_0093 nop 
+    IL_0094 ldarg.0 
+    IL_0095 call GyroscopeBot::InitializeComponent
+    IL_009a nop 
+    IL_009b ldarg.0 
+    IL_009c ldstr "Gyroscope Bot"
+    IL_00a1 callvirt Control::set_Text
+    IL_00a6 nop 
+    IL_00a7 ldarg.0 
+    IL_00a8 newobj GyroscopeBot+GyroscopeBotSettings::.ctor
+    IL_00ad call GyroscopeBot::set_Settings
+    IL_00b2 nop 
+    IL_00b3 ret 
+
+  ---- METHOD GyroscopeBot::GyroscopeBot_Load  rva=8543c
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::StartBot
+    IL_0007 nop 
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot::get_p2_move  rva=85448
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::is_p2_in_move
+    IL_0007 stloc.0 
+    IL_0008 ldloc.0 
+    IL_0009 brfalse.s -> IL_0028
+    IL_000b nop 
+    IL_000c ldarg.0 
+    IL_000d ldfld GyroscopeBot::_currentDomain
+    IL_0012 ldc.i4 2021 (0x7e5)
+    IL_0017 conv.i8 
+    IL_0018 ldarg.0 
+    IL_0019 ldfld GyroscopeBot::_bigEndian
+    IL_001e callvirt MemoryDomain::PeekUint
+    IL_0023 stloc.1 
+    IL_0024 ldloc.1 
+    IL_0025 stloc.2 
+    IL_0026 br.s -> IL_002c
+    IL_0028 ldc.i4.0 
+    IL_0029 stloc.2 
+    IL_002a br.s -> IL_002c
+    IL_002c ldloc.2 
+    IL_002d ret 
+
+  ---- METHOD GyroscopeBot::is_p2_in_move  rva=85484
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 2025 (0x7e9)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 ldc.i4.0 
+    IL_0013 ceq 
+    IL_0015 stloc.0 
+    IL_0016 ldloc.0 
+    IL_0017 brfalse.s -> IL_001e
+    IL_0019 nop 
+    IL_001a ldc.i4.0 
+    IL_001b stloc.1 
+    IL_001c br.s -> IL_0022
+    IL_001e ldc.i4.1 
+    IL_001f stloc.1 
+    IL_0020 br.s -> IL_0022
+    IL_0022 ldloc.1 
+    IL_0023 ret 
+
+  ---- METHOD GyroscopeBot::p_width_delta  rva=854b4
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 2027 (0x7eb)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::get_p1_move  rva=854d8
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::is_p1_in_move
+    IL_0007 stloc.0 
+    IL_0008 ldloc.0 
+    IL_0009 brfalse.s -> IL_0028
+    IL_000b nop 
+    IL_000c ldarg.0 
+    IL_000d ldfld GyroscopeBot::_currentDomain
+    IL_0012 ldc.i4 1509 (0x5e5)
+    IL_0017 conv.i8 
+    IL_0018 ldarg.0 
+    IL_0019 ldfld GyroscopeBot::_bigEndian
+    IL_001e callvirt MemoryDomain::PeekUint
+    IL_0023 stloc.1 
+    IL_0024 ldloc.1 
+    IL_0025 stloc.2 
+    IL_0026 br.s -> IL_002c
+    IL_0028 ldc.i4.0 
+    IL_0029 stloc.2 
+    IL_002a br.s -> IL_002c
+    IL_002c ldloc.2 
+    IL_002d ret 
+
+  ---- METHOD GyroscopeBot::is_p1_in_move  rva=85514
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1513 (0x5e9)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 ldc.i4.0 
+    IL_0013 ceq 
+    IL_0015 stloc.0 
+    IL_0016 ldloc.0 
+    IL_0017 brfalse.s -> IL_001e
+    IL_0019 nop 
+    IL_001a ldc.i4.0 
+    IL_001b stloc.1 
+    IL_001c br.s -> IL_0022
+    IL_001e ldc.i4.1 
+    IL_001f stloc.1 
+    IL_0020 br.s -> IL_0022
+    IL_0022 ldloc.1 
+    IL_0023 ret 
+
+  ---- METHOD GyroscopeBot::get_framecount  rva=85544
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::get_Emulator
+    IL_0007 callvirt IEmulator::get_Frame
+    IL_000c stloc.0 
+    IL_000d br.s -> IL_000f
+    IL_000f ldloc.0 
+    IL_0010 ret 
+
+  ---- METHOD GyroscopeBot::get_p1_health  rva=85564
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1328 (0x530)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::get_p2_health  rva=85588
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1840 (0x730)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::get_p1_character  rva=855ac
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1489 (0x5d1)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::get_p2_character  rva=855d0
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 2001 (0x7d1)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::get_p1_x  rva=855f4
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4.s 34
+    IL_0009 conv.i8 
+    IL_000a ldarg.0 
+    IL_000b ldfld GyroscopeBot::_bigEndian
+    IL_0010 callvirt MemoryDomain::PeekUshort
+    IL_0015 stloc.0 
+    IL_0016 br.s -> IL_0018
+    IL_0018 ldloc.0 
+    IL_0019 ret 
+
+  ---- METHOD GyroscopeBot::get_p2_x  rva=8561c
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4.s 38
+    IL_0009 conv.i8 
+    IL_000a ldarg.0 
+    IL_000b ldfld GyroscopeBot::_bigEndian
+    IL_0010 callvirt MemoryDomain::PeekUshort
+    IL_0015 stloc.0 
+    IL_0016 br.s -> IL_0018
+    IL_0018 ldloc.0 
+    IL_0019 ret 
+
+  ---- METHOD GyroscopeBot::get_p1_y  rva=85644
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1290 (0x50a)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::get_p2_y  rva=85668
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1802 (0x70a)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::is_p1_jumping  rva=8568c
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1514 (0x5ea)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 ldc.i4.1 
+    IL_0013 ceq 
+    IL_0015 stloc.0 
+    IL_0016 br.s -> IL_0018
+    IL_0018 ldloc.0 
+    IL_0019 ret 
+
+  ---- METHOD GyroscopeBot::is_p2_jumping  rva=856b4
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 2026 (0x7ea)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 ldc.i4.1 
+    IL_0013 ceq 
+    IL_0015 stloc.0 
+    IL_0016 br.s -> IL_0018
+    IL_0018 ldloc.0 
+    IL_0019 ret 
+
+  ---- METHOD GyroscopeBot::p_height_delta  rva=856dc
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1517 (0x5ed)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::is_p1_crouching  rva=85700
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1348 (0x544)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 ldc.i4.1 
+    IL_0013 ceq 
+    IL_0015 stloc.0 
+    IL_0016 br.s -> IL_0018
+    IL_0018 ldloc.0 
+    IL_0019 ret 
+
+  ---- METHOD GyroscopeBot::is_p2_crouching  rva=85728
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 1860 (0x744)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 ldc.i4.1 
+    IL_0013 ceq 
+    IL_0015 stloc.0 
+    IL_0016 br.s -> IL_0018
+    IL_0018 ldloc.0 
+    IL_0019 ret 
+
+  ---- METHOD GyroscopeBot::get_timer  rva=85750
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 ldc.i4 6387 (0x18f3)
+    IL_000c conv.i8 
+    IL_000d callvirt MemoryDomain::PeekByte
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::is_round_started  rva=85774
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::get_timer
+    IL_0007 ldc.i4.0 
+    IL_0008 ble.s -> IL_001c
+    IL_000a ldarg.0 
+    IL_000b call GyroscopeBot::get_timer
+    IL_0010 ldc.i4 152 (0x98)
+    IL_0015 cgt 
+    IL_0017 ldc.i4.0 
+    IL_0018 ceq 
+    IL_001a br.s -> IL_001d
+    IL_001c ldc.i4.0 
+    IL_001d stloc.0 
+    IL_001e br.s -> IL_0020
+    IL_0020 ldloc.0 
+    IL_0021 ret 
+
+  ---- METHOD GyroscopeBot::is_round_over  rva=857a4
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::get_p1_health
+    IL_0007 ldc.i4 255 (0xff)
+    IL_000c beq.s -> IL_0029
+    IL_000e ldarg.0 
+    IL_000f call GyroscopeBot::get_p2_health
+    IL_0014 ldc.i4 255 (0xff)
+    IL_0019 beq.s -> IL_0029
+    IL_001b ldarg.0 
+    IL_001c call GyroscopeBot::get_timer
+    IL_0021 ldc.i4.0 
+    IL_0022 cgt 
+    IL_0024 ldc.i4.0 
+    IL_0025 ceq 
+    IL_0027 br.s -> IL_002a
+    IL_0029 ldc.i4.1 
+    IL_002a stloc.0 
+    IL_002b br.s -> IL_002d
+    IL_002d ldloc.0 
+    IL_002e ret 
+
+  ---- METHOD GyroscopeBot::get_round_result  rva=857e0
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::get_p1_health
+    IL_0007 ldc.i4 255 (0xff)
+    IL_000c ceq 
+    IL_000e stloc.0 
+    IL_000f ldloc.0 
+    IL_0010 brfalse.s -> IL_001b
+    IL_0012 nop 
+    IL_0013 ldstr "P2"
+    IL_0018 stloc.1 
+    IL_0019 br.s -> IL_003e
+    IL_001b ldarg.0 
+    IL_001c call GyroscopeBot::get_p2_health
+    IL_0021 ldc.i4 255 (0xff)
+    IL_0026 ceq 
+    IL_0028 stloc.2 
+    IL_0029 ldloc.2 
+    IL_002a brfalse.s -> IL_0035
+    IL_002c nop 
+    IL_002d ldstr "P1"
+    IL_0032 stloc.1 
+    IL_0033 br.s -> IL_003e
+    IL_0035 nop 
+    IL_0036 ldstr "NOT_OVER"
+    IL_003b stloc.1 
+    IL_003c br.s -> IL_003e
+    IL_003e ldloc.1 
+    IL_003f ret 
+
+  ---- METHOD GyroscopeBot::GetJoypadButtons  rva=8582c
+    IL_0000 nop 
+    IL_0001 newobj typespec::.ctor
+    IL_0006 stloc.0 
+    IL_0007 ldsfld Global::AutofireStickyXORAdapter
+    IL_000c stloc.1 
+    IL_000d nop 
+    IL_000e ldloc.1 
+    IL_000f callvirt AutoFireStickyXorAdapter::get_Source
+    IL_0014 callvirt IController::get_Definition
+    IL_0019 callvirt ControllerDefinition::get_BoolButtons
+    IL_001e callvirt typespec::GetEnumerator
+    IL_0023 stloc.2 
+    IL_0024 br -> IL_00c9
+    IL_0029 ldloca.s 2
+    IL_002b call typespec::get_Current
+    IL_0030 stloc.3 
+    IL_0031 nop 
+    IL_0032 ldarga.s 1
+    IL_0034 call typespec::get_HasValue
+    IL_0039 ldc.i4.0 
+    IL_003a ceq 
+    IL_003c stloc.s 4
+    IL_003e ldloc.s 4
+    IL_0040 brfalse.s -> IL_0055
+    IL_0042 nop 
+    IL_0043 ldloc.0 
+    IL_0044 ldloc.3 
+    IL_0045 ldloc.1 
+    IL_0046 ldloc.3 
+    IL_0047 callvirt AutoFireStickyXorAdapter::IsPressed
+    IL_004c callvirt typespec::set_Item
+    IL_0051 nop 
+    IL_0052 nop 
+    IL_0053 br.s -> IL_00c8
+    IL_0055 ldloc.3 
+    IL_0056 callvirt String::get_Length
+    IL_005b ldc.i4.3 
+    IL_005c blt.s -> IL_007d
+    IL_005e ldloc.3 
+    IL_005f ldc.i4.0 
+    IL_0060 ldc.i4.2 
+    IL_0061 callvirt String::Substring
+    IL_0066 ldstr "P"
+    IL_006b ldarg.1 
+    IL_006c box typespec
+    IL_0071 call String::Concat
+    IL_0076 call String::op_Equality
+    IL_007b br.s -> IL_007e
+    IL_007d ldc.i4.0 
+    IL_007e stloc.s 5
+    IL_0080 ldloc.s 5
+    IL_0082 brfalse.s -> IL_00c8
+    IL_0084 nop 
+    IL_0085 ldloc.0 
+    IL_0086 ldloc.3 
+    IL_0087 ldc.i4.3 
+    IL_0088 callvirt String::Substring
+    IL_008d ldloc.1 
+    IL_008e ldc.i4.4 
+    IL_008f newarr Object
+    IL_0094 dup 
+    IL_0095 ldc.i4.0 
+    IL_0096 ldstr "P"
+    IL_009b stelem.ref 
+    IL_009c dup 
+    IL_009d ldc.i4.1 
+    IL_009e ldarg.1 
+    IL_009f box typespec
+    IL_00a4 stelem.ref 
+    IL_00a5 dup 
+    IL_00a6 ldc.i4.2 
+    IL_00a7 ldstr " "
+    IL_00ac stelem.ref 
+    IL_00ad dup 
+    IL_00ae ldc.i4.3 
+    IL_00af ldloc.3 
+    IL_00b0 ldc.i4.3 
+    IL_00b1 callvirt String::Substring
+    IL_00b6 stelem.ref 
+    IL_00b7 call String::Concat
+    IL_00bc callvirt AutoFireStickyXorAdapter::IsPressed
+    IL_00c1 callvirt typespec::set_Item
+    IL_00c6 nop 
+    IL_00c7 nop 
+    IL_00c8 nop 
+    IL_00c9 ldloca.s 2
+    IL_00cb call typespec::MoveNext
+    IL_00d0 brtrue -> IL_0029
+    IL_00d5 leave.s -> IL_00e6
+    IL_00d7 ldloca.s 2
+    IL_00d9 constrained. typespec
+    IL_00df callvirt IDisposable::Dispose
+    IL_00e4 nop 
+    IL_00e5 endfinally 
+    IL_00e6 ldloc.0 
+    IL_00e7 stloc.s 6
+    IL_00e9 br.s -> IL_00eb
+    IL_00eb ldloc.s 6
+    IL_00ed ret 
+
+  ---- METHOD GyroscopeBot::SetJoypadButtons  rva=85938
+    IL_0000 nop 
+    IL_0001 nop 
+    IL_0002 nop 
+    IL_0003 ldarg.1 
+    IL_0004 callvirt typespec::get_Keys
+    IL_0009 callvirt typespec::GetEnumerator
+    IL_000e stloc.0 
+    IL_000f br -> IL_0164
+    IL_0014 ldloca.s 0
+    IL_0016 call typespec::get_Current
+    IL_001b stloc.1 
+    IL_001c nop 
+    IL_001d ldc.i4.0 
+    IL_001e stloc.2 
+    IL_001f ldarg.1 
+    IL_0020 ldloc.1 
+    IL_0021 callvirt typespec::get_Item
+    IL_0026 stloc.s 6
+    IL_0028 ldloca.s 6
+    IL_002a call Boolean::ToString
+    IL_002f stloc.s 4
+    IL_0031 ldloc.s 4
+    IL_0033 call String::IsNullOrWhiteSpace
+    IL_0038 ldc.i4.0 
+    IL_0039 ceq 
+    IL_003b stloc.s 7
+    IL_003d ldloc.s 7
+    IL_003f brfalse.s -> IL_0097
+    IL_0041 nop 
+    IL_0042 ldloc.s 4
+    IL_0044 callvirt String::ToLower
+    IL_0049 ldstr "false"
+    IL_004e call String::op_Equality
+    IL_0053 stloc.s 8
+    IL_0055 ldloc.s 8
+    IL_0057 brfalse.s -> IL_0065
+    IL_0059 nop 
+    IL_005a ldloca.s 3
+    IL_005c ldc.i4.0 
+    IL_005d call typespec::.ctor
+    IL_0062 nop 
+    IL_0063 br.s -> IL_0094
+    IL_0065 ldloc.s 4
+    IL_0067 callvirt String::ToLower
+    IL_006c ldstr "true"
+    IL_0071 call String::op_Equality
+    IL_0076 stloc.s 9
+    IL_0078 ldloc.s 9
+    IL_007a brfalse.s -> IL_0088
+    IL_007c nop 
+    IL_007d ldloca.s 3
+    IL_007f ldc.i4.1 
+    IL_0080 call typespec::.ctor
+    IL_0085 nop 
+    IL_0086 br.s -> IL_0094
+    IL_0088 nop 
+    IL_0089 ldc.i4.1 
+    IL_008a stloc.2 
+    IL_008b ldloca.s 3
+    IL_008d initobj typespec
+    IL_0093 nop 
+    IL_0094 nop 
+    IL_0095 br.s -> IL_00a1
+    IL_0097 nop 
+    IL_0098 ldloca.s 3
+    IL_009a initobj typespec
+    IL_00a0 nop 
+    IL_00a1 ldloc.1 
+    IL_00a2 callvirt Object::ToString
+    IL_00a7 stloc.s 5
+    IL_00a9 ldarga.s 2
+    IL_00ab call typespec::get_HasValue
+    IL_00b0 stloc.s 10
+    IL_00b2 ldloc.s 10
+    IL_00b4 brfalse.s -> IL_00e2
+    IL_00b6 nop 
+    IL_00b7 ldc.i4.4 
+    IL_00b8 newarr Object
+    IL_00bd dup 
+    IL_00be ldc.i4.0 
+    IL_00bf ldstr "P"
+    IL_00c4 stelem.ref 
+    IL_00c5 dup 
+    IL_00c6 ldc.i4.1 
+    IL_00c7 ldarg.2 
+    IL_00c8 box typespec
+    IL_00cd stelem.ref 
+    IL_00ce dup 
+    IL_00cf ldc.i4.2 
+    IL_00d0 ldstr " "
+    IL_00d5 stelem.ref 
+    IL_00d6 dup 
+    IL_00d7 ldc.i4.3 
+    IL_00d8 ldloc.1 
+    IL_00d9 stelem.ref 
+    IL_00da call String::Concat
+    IL_00df stloc.s 5
+    IL_00e1 nop 
+    IL_00e2 ldloc.2 
+    IL_00e3 ldc.i4.0 
+    IL_00e4 ceq 
+    IL_00e6 stloc.s 11
+    IL_00e8 ldloc.s 11
+    IL_00ea brfalse.s -> IL_0144
+    IL_00ec nop 
+    IL_00ed ldloca.s 3
+    IL_00ef call typespec::get_HasValue
+    IL_00f4 stloc.s 12
+    IL_00f6 ldloc.s 12
+    IL_00f8 brfalse.s -> IL_0122
+    IL_00fa nop 
+    IL_00fb ldsfld Global::LuaAndAdaptor
+    IL_0100 ldloc.s 5
+    IL_0102 ldloca.s 3
+    IL_0104 call typespec::get_Value
+    IL_0109 callvirt OverrideAdaptor::SetButton
+    IL_010e nop 
+    IL_010f ldsfld Global::ActiveController
+    IL_0114 ldsfld Global::LuaAndAdaptor
+    IL_0119 callvirt Controller::Overrides
+    IL_011e nop 
+    IL_011f nop 
+    IL_0120 br.s -> IL_0141
+    IL_0122 nop 
+    IL_0123 ldsfld Global::LuaAndAdaptor
+    IL_0128 ldloc.s 5
+    IL_012a callvirt OverrideAdaptor::UnSet
+    IL_012f nop 
+    IL_0130 ldsfld Global::ActiveController
+    IL_0135 ldsfld Global::LuaAndAdaptor
+    IL_013a callvirt Controller::Overrides
+    IL_013f nop 
+    IL_0140 nop 
+    IL_0141 nop 
+    IL_0142 br.s -> IL_0163
+    IL_0144 nop 
+    IL_0145 ldsfld Global::LuaAndAdaptor
+    IL_014a ldloc.s 5
+    IL_014c callvirt OverrideAdaptor::SetInverse
+    IL_0151 nop 
+    IL_0152 ldsfld Global::ActiveController
+    IL_0157 ldsfld Global::LuaAndAdaptor
+    IL_015c callvirt Controller::Overrides
+    IL_0161 nop 
+    IL_0162 nop 
+    IL_0163 nop 
+    IL_0164 ldloca.s 0
+    IL_0166 call typespec::MoveNext
+    IL_016b brtrue -> IL_0014
+    IL_0170 leave.s -> IL_0181
+    IL_0172 ldloca.s 0
+    IL_0174 constrained. typespec
+    IL_017a callvirt IDisposable::Dispose
+    IL_017f nop 
+    IL_0180 endfinally 
+    IL_0181 nop 
+    IL_0182 leave.s -> IL_0189
+    IL_0184 pop 
+    IL_0185 nop 
+    IL_0186 nop 
+    IL_0187 leave.s -> IL_0189
+    IL_0189 ret 
+
+  ---- METHOD GyroscopeBot::GetCurrentState  rva=85b04
+    IL_0000 nop 
+    IL_0001 newobj GyroscopeBot+PlayerState::.ctor
+    IL_0006 stloc.0 
+    IL_0007 newobj GyroscopeBot+PlayerState::.ctor
+    IL_000c stloc.1 
+    IL_000d newobj GyroscopeBot+GameState::.ctor
+    IL_0012 stloc.2 
+    IL_0013 ldloc.0 
+    IL_0014 ldarg.0 
+    IL_0015 call GyroscopeBot::get_p1_health
+    IL_001a callvirt GyroscopeBot+PlayerState::set_health
+    IL_001f nop 
+    IL_0020 ldloc.0 
+    IL_0021 ldarg.0 
+    IL_0022 call GyroscopeBot::get_p1_x
+    IL_0027 callvirt GyroscopeBot+PlayerState::set_x
+    IL_002c nop 
+    IL_002d ldloc.0 
+    IL_002e ldarg.0 
+    IL_002f call GyroscopeBot::get_p1_y
+    IL_0034 callvirt GyroscopeBot+PlayerState::set_y
+    IL_0039 nop 
+    IL_003a ldloc.0 
+    IL_003b ldarg.0 
+    IL_003c call GyroscopeBot::is_p1_jumping
+    IL_0041 callvirt GyroscopeBot+PlayerState::set_jumping
+    IL_0046 nop 
+    IL_0047 ldloc.0 
+    IL_0048 ldarg.0 
+    IL_0049 call GyroscopeBot::is_p1_crouching
+    IL_004e callvirt GyroscopeBot+PlayerState::set_crouching
+    IL_0053 nop 
+    IL_0054 ldloc.0 
+    IL_0055 ldarg.0 
+    IL_0056 call GyroscopeBot::get_p1_character
+    IL_005b callvirt GyroscopeBot+PlayerState::set_character
+    IL_0060 nop 
+    IL_0061 ldloc.0 
+    IL_0062 ldarg.0 
+    IL_0063 ldc.i4.1 
+    IL_0064 newobj typespec::.ctor
+    IL_0069 call GyroscopeBot::GetJoypadButtons
+    IL_006e callvirt GyroscopeBot+PlayerState::set_buttons
+    IL_0073 nop 
+    IL_0074 ldloc.0 
+    IL_0075 ldarg.0 
+    IL_0076 call GyroscopeBot::get_p1_move
+    IL_007b callvirt GyroscopeBot+PlayerState::set_move
+    IL_0080 nop 
+    IL_0081 ldloc.0 
+    IL_0082 ldarg.0 
+    IL_0083 call GyroscopeBot::is_p1_in_move
+    IL_0088 callvirt GyroscopeBot+PlayerState::set_in_move
+    IL_008d nop 
+    IL_008e ldloc.1 
+    IL_008f ldarg.0 
+    IL_0090 call GyroscopeBot::get_p2_health
+    IL_0095 callvirt GyroscopeBot+PlayerState::set_health
+    IL_009a nop 
+    IL_009b ldloc.1 
+    IL_009c ldarg.0 
+    IL_009d call GyroscopeBot::get_p2_x
+    IL_00a2 callvirt GyroscopeBot+PlayerState::set_x
+    IL_00a7 nop 
+    IL_00a8 ldloc.1 
+    IL_00a9 ldarg.0 
+    IL_00aa call GyroscopeBot::get_p2_y
+    IL_00af callvirt GyroscopeBot+PlayerState::set_y
+    IL_00b4 nop 
+    IL_00b5 ldloc.1 
+    IL_00b6 ldarg.0 
+    IL_00b7 call GyroscopeBot::is_p2_jumping
+    IL_00bc callvirt GyroscopeBot+PlayerState::set_jumping
+    IL_00c1 nop 
+    IL_00c2 ldloc.1 
+    IL_00c3 ldarg.0 
+    IL_00c4 call GyroscopeBot::is_p2_crouching
+    IL_00c9 callvirt GyroscopeBot+PlayerState::set_crouching
+    IL_00ce nop 
+    IL_00cf ldloc.1 
+    IL_00d0 ldarg.0 
+    IL_00d1 call GyroscopeBot::get_p2_character
+    IL_00d6 callvirt GyroscopeBot+PlayerState::set_character
+    IL_00db nop 
+    IL_00dc ldloc.1 
+    IL_00dd ldarg.0 
+    IL_00de ldc.i4.2 
+    IL_00df newobj typespec::.ctor
+    IL_00e4 call GyroscopeBot::GetJoypadButtons
+    IL_00e9 callvirt GyroscopeBot+PlayerState::set_buttons
+    IL_00ee nop 
+    IL_00ef ldloc.1 
+    IL_00f0 ldarg.0 
+    IL_00f1 call GyroscopeBot::get_p2_move
+    IL_00f6 callvirt GyroscopeBot+PlayerState::set_move
+    IL_00fb nop 
+    IL_00fc ldloc.1 
+    IL_00fd ldarg.0 
+    IL_00fe call GyroscopeBot::is_p2_in_move
+    IL_0103 callvirt GyroscopeBot+PlayerState::set_in_move
+    IL_0108 nop 
+    IL_0109 ldloc.2 
+    IL_010a ldloc.0 
+    IL_010b callvirt GyroscopeBot+GameState::set_p1
+    IL_0110 nop 
+    IL_0111 ldloc.2 
+    IL_0112 ldloc.1 
+    IL_0113 callvirt GyroscopeBot+GameState::set_p2
+    IL_0118 nop 
+    IL_0119 ldloc.2 
+    IL_011a ldarg.0 
+    IL_011b call GyroscopeBot::get_round_result
+    IL_0120 callvirt GyroscopeBot+GameState::set_result
+    IL_0125 nop 
+    IL_0126 ldloc.2 
+    IL_0127 ldarg.0 
+    IL_0128 call GyroscopeBot::get_Emulator
+    IL_012d callvirt IEmulator::get_Frame
+    IL_0132 callvirt GyroscopeBot+GameState::set_frame
+    IL_0137 nop 
+    IL_0138 ldloc.2 
+    IL_0139 ldarg.0 
+    IL_013a call GyroscopeBot::get_timer
+    IL_013f callvirt GyroscopeBot+GameState::set_timer
+    IL_0144 nop 
+    IL_0145 ldloc.2 
+    IL_0146 ldarg.0 
+    IL_0147 call GyroscopeBot::is_round_started
+    IL_014c callvirt GyroscopeBot+GameState::set_round_started
+    IL_0151 nop 
+    IL_0152 ldloc.2 
+    IL_0153 ldarg.0 
+    IL_0154 call GyroscopeBot::is_round_over
+    IL_0159 callvirt GyroscopeBot+GameState::set_round_over
+    IL_015e nop 
+    IL_015f ldloc.2 
+    IL_0160 ldarg.0 
+    IL_0161 call GyroscopeBot::p_height_delta
+    IL_0166 callvirt GyroscopeBot+GameState::set_height_delta
+    IL_016b nop 
+    IL_016c ldloc.2 
+    IL_016d ldarg.0 
+    IL_016e call GyroscopeBot::p_width_delta
+    IL_0173 callvirt GyroscopeBot+GameState::set_width_delta
+    IL_0178 nop 
+    IL_0179 ldloc.2 
+    IL_017a stloc.3 
+    IL_017b br.s -> IL_017d
+    IL_017d ldloc.3 
+    IL_017e ret 
+
+  ---- METHOD GyroscopeBot::get_UpdateBefore  rva=85c90
+    IL_0000 nop 
+    IL_0001 ldc.i4.1 
+    IL_0002 stloc.0 
+    IL_0003 br.s -> IL_0005
+    IL_0005 ldloc.0 
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::NewUpdate  rva=53b4
+    IL_0000 nop 
+    IL_0001 ret 
+
+  ---- METHOD GyroscopeBot::UpdateValues  rva=85ca3
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldc.i4.0 
+    IL_0003 call GyroscopeBot::Update
+    IL_0008 nop 
+    IL_0009 ret 
+
+  ---- METHOD GyroscopeBot::FastUpdate  rva=85cae
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldc.i4.1 
+    IL_0003 call GyroscopeBot::Update
+    IL_0008 nop 
+    IL_0009 ret 
+
+  ---- METHOD GyroscopeBot::Restart  rva=85cbc
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_currentDomain
+    IL_0007 brfalse.s -> IL_001c
+    IL_0009 ldarg.0 
+    IL_000a call GyroscopeBot::get_MemoryDomains
+    IL_000f ldarg.0 
+    IL_0010 ldfld GyroscopeBot::_currentDomain
+    IL_0015 call Enumerable::Contains<>
+    IL_001a br.s -> IL_001d
+    IL_001c ldc.i4.1 
+    IL_001d stloc.0 
+    IL_001e ldloc.0 
+    IL_001f brfalse.s -> IL_004f
+    IL_0021 nop 
+    IL_0022 ldarg.0 
+    IL_0023 ldarg.0 
+    IL_0024 call GyroscopeBot::get_MemoryDomains
+    IL_0029 callvirt IMemoryDomains::get_MainMemory
+    IL_002e stfld GyroscopeBot::_currentDomain
+    IL_0033 ldarg.0 
+    IL_0034 ldarg.0 
+    IL_0035 ldfld GyroscopeBot::_currentDomain
+    IL_003a callvirt MemoryDomain::get_EndianType
+    IL_003f ldc.i4.0 
+    IL_0040 ceq 
+    IL_0042 stfld GyroscopeBot::_bigEndian
+    IL_0047 ldarg.0 
+    IL_0048 ldc.i4.1 
+    IL_0049 stfld GyroscopeBot::_dataSize
+    IL_004e nop 
+    IL_004f ldarg.0 
+    IL_0050 ldfld GyroscopeBot::_isBotting
+    IL_0055 stloc.1 
+    IL_0056 ldloc.1 
+    IL_0057 brfalse.s -> IL_0062
+    IL_0059 nop 
+    IL_005a ldarg.0 
+    IL_005b call GyroscopeBot::StopBot
+    IL_0060 nop 
+    IL_0061 nop 
+    IL_0062 ldarg.0 
+    IL_0063 ldfld GyroscopeBot::_lastRom
+    IL_0068 ldsfld GlobalWin::MainForm
+    IL_006d callvirt MainForm::get_CurrentlyOpenRom
+    IL_0072 call String::op_Inequality
+    IL_0077 stloc.2 
+    IL_0078 ldloc.2 
+    IL_0079 brfalse.s -> IL_0094
+    IL_007b nop 
+    IL_007c ldarg.0 
+    IL_007d ldsfld GlobalWin::MainForm
+    IL_0082 callvirt MainForm::get_CurrentlyOpenRom
+    IL_0087 stfld GyroscopeBot::_lastRom
+    IL_008c ldarg.0 
+    IL_008d call GyroscopeBot::SetupControlsAndProperties
+    IL_0092 nop 
+    IL_0093 nop 
+    IL_0094 ret 
+
+  ---- METHOD GyroscopeBot::AskSaveChanges  rva=85d60
+    IL_0000 nop 
+    IL_0001 ldc.i4.1 
+    IL_0002 stloc.0 
+    IL_0003 br.s -> IL_0005
+    IL_0005 ldloc.0 
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::FileSubMenu_DropDownOpened  rva=53b4
+    IL_0000 nop 
+    IL_0001 ret 
+
+  ---- METHOD GyroscopeBot::ExitMenuItem_Click  rva=2f11
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call Form::Close
+    IL_0007 nop 
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot::OptionsSubMenu_DropDownOpened  rva=85d73
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::TurboWhileBottingMenuItem
+    IL_0007 ldarg.0 
+    IL_0008 call GyroscopeBot::get_Settings
+    IL_000d callvirt GyroscopeBot+GyroscopeBotSettings::get_TurboWhenBotting
+    IL_0012 callvirt ToolStripMenuItem::set_Checked
+    IL_0017 nop 
+    IL_0018 ldarg.0 
+    IL_0019 ldfld GyroscopeBot::BigEndianMenuItem
+    IL_001e ldarg.0 
+    IL_001f ldfld GyroscopeBot::_bigEndian
+    IL_0024 callvirt ToolStripMenuItem::set_Checked
+    IL_0029 nop 
+    IL_002a ret 
+
+  ---- METHOD GyroscopeBot::MemoryDomainsMenuItem_DropDownOpened  rva=85da0
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::MemoryDomainsMenuItem
+    IL_0007 callvirt ToolStripDropDownItem::get_DropDownItems
+    IL_000c callvirt ToolStripItemCollection::Clear
+    IL_0011 nop 
+    IL_0012 ldarg.0 
+    IL_0013 ldfld GyroscopeBot::MemoryDomainsMenuItem
+    IL_0018 callvirt ToolStripDropDownItem::get_DropDownItems
+    IL_001d ldarg.0 
+    IL_001e call GyroscopeBot::get_MemoryDomains
+    IL_0023 ldarg.0 
+    IL_0024 ldftn GyroscopeBot::SetMemoryDomain
+    IL_002a newobj typespec::.ctor
+    IL_002f ldarg.0 
+    IL_0030 ldfld GyroscopeBot::_currentDomain
+    IL_0035 callvirt MemoryDomain::get_Name
+    IL_003a ldloca.s 0
+    IL_003c initobj typespec
+    IL_0042 ldloc.0 
+    IL_0043 call ToolExtensions::MenuItems
+    IL_0048 call Enumerable::ToArray<>
+    IL_004d callvirt ToolStripItemCollection::AddRange
+    IL_0052 nop 
+    IL_0053 ret 
+
+  ---- METHOD GyroscopeBot::BigEndianMenuItem_Click  rva=85e00
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldarg.0 
+    IL_0003 ldfld GyroscopeBot::_bigEndian
+    IL_0008 ldc.i4.0 
+    IL_0009 ceq 
+    IL_000b stfld GyroscopeBot::_bigEndian
+    IL_0010 ret 
+
+  ---- METHOD GyroscopeBot::DataSizeMenuItem_DropDownOpened  rva=85e14
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_1ByteMenuItem
+    IL_0007 ldarg.0 
+    IL_0008 ldfld GyroscopeBot::_dataSize
+    IL_000d ldc.i4.1 
+    IL_000e ceq 
+    IL_0010 callvirt ToolStripMenuItem::set_Checked
+    IL_0015 nop 
+    IL_0016 ldarg.0 
+    IL_0017 ldfld GyroscopeBot::_2ByteMenuItem
+    IL_001c ldarg.0 
+    IL_001d ldfld GyroscopeBot::_dataSize
+    IL_0022 ldc.i4.2 
+    IL_0023 ceq 
+    IL_0025 callvirt ToolStripMenuItem::set_Checked
+    IL_002a nop 
+    IL_002b ldarg.0 
+    IL_002c ldfld GyroscopeBot::_4ByteMenuItem
+    IL_0031 ldarg.0 
+    IL_0032 ldfld GyroscopeBot::_dataSize
+    IL_0037 ldc.i4.4 
+    IL_0038 ceq 
+    IL_003a callvirt ToolStripMenuItem::set_Checked
+    IL_003f nop 
+    IL_0040 ret 
+
+  ---- METHOD GyroscopeBot::_1ByteMenuItem_Click  rva=85e61
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldc.i4.1 
+    IL_0003 stfld GyroscopeBot::_dataSize
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot::_2ByteMenuItem_Click  rva=85e6b
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldc.i4.2 
+    IL_0003 stfld GyroscopeBot::_dataSize
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot::_4ByteMenuItem_Click  rva=85e75
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldc.i4.4 
+    IL_0003 stfld GyroscopeBot::_dataSize
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot::TurboWhileBottingMenuItem_Click  rva=85e7f
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::get_Settings
+    IL_0007 dup 
+    IL_0008 callvirt GyroscopeBot+GyroscopeBotSettings::get_TurboWhenBotting
+    IL_000d ldc.i4.0 
+    IL_000e ceq 
+    IL_0010 callvirt GyroscopeBot+GyroscopeBotSettings::set_TurboWhenBotting
+    IL_0015 nop 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBot::RunBtn_Click  rva=8543c
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::StartBot
+    IL_0007 nop 
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot::StopBtn_Click  rva=85e97
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::StopBot
+    IL_0007 nop 
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot::ClearStatsContextMenuItem_Click  rva=53b4
+    IL_0000 nop 
+    IL_0001 ret 
+
+  ---- METHOD GyroscopeBot::LoadFileFromRecent  rva=85ea4
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldarg.1 
+    IL_0003 call GyroscopeBot::LoadBotFile
+    IL_0008 stloc.0 
+    IL_0009 ldloc.0 
+    IL_000a ldc.i4.0 
+    IL_000b ceq 
+    IL_000d stloc.1 
+    IL_000e ldloc.1 
+    IL_000f brfalse.s -> IL_0026
+    IL_0011 nop 
+    IL_0012 ldarg.0 
+    IL_0013 call GyroscopeBot::get_Settings
+    IL_0018 callvirt GyroscopeBot+GyroscopeBotSettings::get_RecentBotFiles
+    IL_001d ldarg.1 
+    IL_001e ldnull 
+    IL_001f call ToolExtensions::HandleLoadError
+    IL_0024 nop 
+    IL_0025 nop 
+    IL_0026 ret 
+
+  ---- METHOD GyroscopeBot::LoadBotFile  rva=85ed8
+    IL_0000 nop 
+    IL_0001 ldc.i4.1 
+    IL_0002 stloc.0 
+    IL_0003 br.s -> IL_0005
+    IL_0005 ldloc.0 
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::SaveBotFile  rva=53b4
+    IL_0000 nop 
+    IL_0001 ret 
+
+  ---- METHOD GyroscopeBot::SetupControlsAndProperties  rva=85eeb
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::UpdateBotStatusIcon
+    IL_0007 nop 
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot::SetMemoryDomain  rva=85ef5
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldarg.0 
+    IL_0003 call GyroscopeBot::get_MemoryDomains
+    IL_0008 ldarg.1 
+    IL_0009 callvirt IMemoryDomains::get_Item
+    IL_000e stfld GyroscopeBot::_currentDomain
+    IL_0013 ldarg.0 
+    IL_0014 ldarg.0 
+    IL_0015 call GyroscopeBot::get_MemoryDomains
+    IL_001a ldarg.1 
+    IL_001b callvirt IMemoryDomains::get_Item
+    IL_0020 callvirt MemoryDomain::get_EndianType
+    IL_0025 ldc.i4.0 
+    IL_0026 ceq 
+    IL_0028 stfld GyroscopeBot::_bigEndian
+    IL_002d ret 
+
+  ---- METHOD GyroscopeBot::GetRamvalue  rva=85f24
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_dataSize
+    IL_0007 stloc.1 
+    IL_0008 ldloc.1 
+    IL_0009 ldc.i4.1 
+    IL_000a sub 
+    IL_000b switch switch(4)
+    IL_0020 br.s -> IL_0022
+    IL_0022 ldarg.0 
+    IL_0023 ldfld GyroscopeBot::_currentDomain
+    IL_0028 ldarg.1 
+    IL_0029 conv.i8 
+    IL_002a callvirt MemoryDomain::PeekByte
+    IL_002f stloc.0 
+    IL_0030 br.s -> IL_005e
+    IL_0032 ldarg.0 
+    IL_0033 ldfld GyroscopeBot::_currentDomain
+    IL_0038 ldarg.1 
+    IL_0039 conv.i8 
+    IL_003a ldarg.0 
+    IL_003b ldfld GyroscopeBot::_bigEndian
+    IL_0040 callvirt MemoryDomain::PeekUshort
+    IL_0045 stloc.0 
+    IL_0046 br.s -> IL_005e
+    IL_0048 ldarg.0 
+    IL_0049 ldfld GyroscopeBot::_currentDomain
+    IL_004e ldarg.1 
+    IL_004f conv.i8 
+    IL_0050 ldarg.0 
+    IL_0051 ldfld GyroscopeBot::_bigEndian
+    IL_0056 callvirt MemoryDomain::PeekUint
+    IL_005b stloc.0 
+    IL_005c br.s -> IL_005e
+    IL_005e ldloc.0 
+    IL_005f stloc.2 
+    IL_0060 br.s -> IL_0062
+    IL_0062 ldloc.2 
+    IL_0063 ret 
+
+  ---- METHOD GyroscopeBot::Update  rva=85f94
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_dontUpdateValues
+    IL_0007 stloc.0 
+    IL_0008 ldloc.0 
+    IL_0009 brfalse.s -> IL_0011
+    IL_000b nop 
+    IL_000c br -> IL_035c
+    IL_0011 ldarg.0 
+    IL_0012 ldfld GyroscopeBot::_isBotting
+    IL_0017 stloc.1 
+    IL_0018 ldloc.1 
+    IL_0019 brfalse -> IL_035c
+    IL_001e nop 
+    IL_001f ldarg.0 
+    IL_0020 call GyroscopeBot::is_round_over
+    IL_0025 brfalse.s -> IL_002f
+    IL_0027 ldarg.0 
+    IL_0028 ldfld GyroscopeBot::game_in_progress
+    IL_002d br.s -> IL_0030
+    IL_002f ldc.i4.0 
+    IL_0030 stloc.3 
+    IL_0031 ldloc.3 
+    IL_0032 brfalse -> IL_01d3
+    IL_0037 nop 
+    IL_0038 ldarg.0 
+    IL_0039 ldarg.0 
+    IL_003a ldfld GyroscopeBot::_post_round_wait_time
+    IL_003f ldc.i4.1 
+    IL_0040 sub 
+    IL_0041 stfld GyroscopeBot::_post_round_wait_time
+    IL_0046 ldarg.0 
+    IL_0047 ldc.i4.0 
+    IL_0048 stfld GyroscopeBot::game_in_progress
+    IL_004d ldarg.0 
+    IL_004e ldarg.0 
+    IL_004f ldfld GyroscopeBot::_totalGames
+    IL_0054 ldc.i4.1 
+    IL_0055 add 
+    IL_0056 stfld GyroscopeBot::_totalGames
+    IL_005b ldarg.0 
+    IL_005c call GyroscopeBot::get_round_result
+    IL_0061 ldstr "P1"
+    IL_0066 call String::op_Equality
+    IL_006b stloc.s 4
+    IL_006d ldloc.s 4
+    IL_006f brfalse.s -> IL_009c
+    IL_0071 nop 
+    IL_0072 ldarg.0 
+    IL_0073 ldarg.0 
+    IL_0074 ldfld GyroscopeBot::_wins
+    IL_0079 ldc.i4.1 
+    IL_007a add 
+    IL_007b stfld GyroscopeBot::_wins
+    IL_0080 ldarg.0 
+    IL_0081 ldstr "P1 Win"
+    IL_0086 stfld GyroscopeBot::_lastResult
+    IL_008b ldarg.0 
+    IL_008c ldarg.0 
+    IL_008d ldfld GyroscopeBot::_p2_losses
+    IL_0092 ldc.i4.1 
+    IL_0093 add 
+    IL_0094 stfld GyroscopeBot::_p2_losses
+    IL_0099 nop 
+    IL_009a br.s -> IL_00c5
+    IL_009c nop 
+    IL_009d ldarg.0 
+    IL_009e ldarg.0 
+    IL_009f ldfld GyroscopeBot::_losses
+    IL_00a4 ldc.i4.1 
+    IL_00a5 add 
+    IL_00a6 stfld GyroscopeBot::_losses
+    IL_00ab ldarg.0 
+    IL_00ac ldstr "P1 Loss"
+    IL_00b1 stfld GyroscopeBot::_lastResult
+    IL_00b6 ldarg.0 
+    IL_00b7 ldarg.0 
+    IL_00b8 ldfld GyroscopeBot::_p2_wins
+    IL_00bd ldc.i4.1 
+    IL_00be add 
+    IL_00bf stfld GyroscopeBot::_p2_wins
+    IL_00c4 nop 
+    IL_00c5 ldarg.0 
+    IL_00c6 ldarg.0 
+    IL_00c7 ldfld GyroscopeBot::_wins
+    IL_00cc conv.r4 
+    IL_00cd ldarg.0 
+    IL_00ce ldfld GyroscopeBot::_totalGames
+    IL_00d3 conv.r4 
+    IL_00d4 div 
+    IL_00d5 stfld GyroscopeBot::_winsToLosses
+    IL_00da ldarg.0 
+    IL_00db ldarg.0 
+    IL_00dc ldfld GyroscopeBot::_p2_wins
+    IL_00e1 conv.r4 
+    IL_00e2 ldarg.0 
+    IL_00e3 ldfld GyroscopeBot::_totalGames
+    IL_00e8 conv.r4 
+    IL_00e9 div 
+    IL_00ea stfld GyroscopeBot::_p2_winsToLosses
+    IL_00ef ldsfld GlobalWin::OSD
+    IL_00f4 callvirt OSDManager::ClearGUIText
+    IL_00f9 nop 
+    IL_00fa ldsfld GlobalWin::OSD
+    IL_00ff ldc.i4.s 17
+    IL_0101 newarr Object
+    IL_0106 dup 
+    IL_0107 ldc.i4.0 
+    IL_0108 ldstr "Game #: "
+    IL_010d stelem.ref 
+    IL_010e dup 
+    IL_010f ldc.i4.1 
+    IL_0110 ldarg.0 
+    IL_0111 ldfld GyroscopeBot::_totalGames
+    IL_0116 box Int32
+    IL_011b stelem.ref 
+    IL_011c dup 
+    IL_011d ldc.i4.2 
+    IL_011e ldstr " | Last Result: "
+    IL_0123 stelem.ref 
+    IL_0124 dup 
+    IL_0125 ldc.i4.3 
+    IL_0126 ldarg.0 
+    IL_0127 ldfld GyroscopeBot::_lastResult
+    IL_012c stelem.ref 
+    IL_012d dup 
+    IL_012e ldc.i4.4 
+    IL_012f ldstr " | P1 Wins-Losses: "
+    IL_0134 stelem.ref 
+    IL_0135 dup 
+    IL_0136 ldc.i4.5 
+    IL_0137 ldarg.0 
+    IL_0138 ldfld GyroscopeBot::_wins
+    IL_013d box Int32
+    IL_0142 stelem.ref 
+    IL_0143 dup 
+    IL_0144 ldc.i4.6 
+    IL_0145 ldstr "-"
+    IL_014a stelem.ref 
+    IL_014b dup 
+    IL_014c ldc.i4.7 
+    IL_014d ldarg.0 
+    IL_014e ldfld GyroscopeBot::_losses
+    IL_0153 box Int32
+    IL_0158 stelem.ref 
+    IL_0159 dup 
+    IL_015a ldc.i4.8 
+    IL_015b ldstr " ("
+    IL_0160 stelem.ref 
+    IL_0161 dup 
+    IL_0162 ldc.i4.s 9
+    IL_0164 ldarg.0 
+    IL_0165 ldfld GyroscopeBot::_winsToLosses
+    IL_016a box Single
+    IL_016f stelem.ref 
+    IL_0170 dup 
+    IL_0171 ldc.i4.s 10
+    IL_0173 ldstr ") | P2 Wins-Losses: "
+    IL_0178 stelem.ref 
+    IL_0179 dup 
+    IL_017a ldc.i4.s 11
+    IL_017c ldarg.0 
+    IL_017d ldfld GyroscopeBot::_p2_wins
+    IL_0182 box Int32
+    IL_0187 stelem.ref 
+    IL_0188 dup 
+    IL_0189 ldc.i4.s 12
+    IL_018b ldstr "-"
+    IL_0190 stelem.ref 
+    IL_0191 dup 
+    IL_0192 ldc.i4.s 13
+    IL_0194 ldarg.0 
+    IL_0195 ldfld GyroscopeBot::_p2_losses
+    IL_019a box Int32
+    IL_019f stelem.ref 
+    IL_01a0 dup 
+    IL_01a1 ldc.i4.s 14
+    IL_01a3 ldstr " ("
+    IL_01a8 stelem.ref 
+    IL_01a9 dup 
+    IL_01aa ldc.i4.s 15
+    IL_01ac ldarg.0 
+    IL_01ad ldfld GyroscopeBot::_p2_winsToLosses
+    IL_01b2 box Single
+    IL_01b7 stelem.ref 
+    IL_01b8 dup 
+    IL_01b9 ldc.i4.s 16
+    IL_01bb ldstr ")"
+    IL_01c0 stelem.ref 
+    IL_01c1 call String::Concat
+    IL_01c6 ldarg.0 
+    IL_01c7 ldfld GyroscopeBot::_OSDMessageTimeInSeconds
+    IL_01cc callvirt OSDManager::AddMessageForTime
+    IL_01d1 nop 
+    IL_01d2 nop 
+    IL_01d3 ldarg.0 
+    IL_01d4 ldfld GyroscopeBot::_post_round_wait_time
+    IL_01d9 ldsfld Global::Config
+    IL_01de ldfld Config::round_over_delay
+    IL_01e3 clt 
+    IL_01e5 stloc.s 5
+    IL_01e7 ldloc.s 5
+    IL_01e9 brfalse.s -> IL_0245
+    IL_01eb nop 
+    IL_01ec ldarg.0 
+    IL_01ed ldfld GyroscopeBot::_post_round_wait_time
+    IL_01f2 ldc.i4.1 
+    IL_01f3 clt 
+    IL_01f5 stloc.s 6
+    IL_01f7 ldloc.s 6
+    IL_01f9 brfalse.s -> IL_0230
+    IL_01fb nop 
+    IL_01fc ldarg.0 
+    IL_01fd ldsfld Global::Config
+    IL_0202 ldfld Config::round_over_delay
+    IL_0207 stfld GyroscopeBot::_post_round_wait_time
+    IL_020c ldsfld Global::Config
+    IL_0211 ldfld Config::pause_after_round
+    IL_0216 stloc.s 7
+    IL_0218 ldloc.s 7
+    IL_021a brfalse.s -> IL_022d
+    IL_021c nop 
+    IL_021d ldsfld GlobalWin::MainForm
+    IL_0222 callvirt MainForm::PauseEmulator
+    IL_0227 nop 
+    IL_0228 br -> IL_035c
+    IL_022d nop 
+    IL_022e br.s -> IL_0244
+    IL_0230 nop 
+    IL_0231 ldarg.0 
+    IL_0232 ldarg.0 
+    IL_0233 ldfld GyroscopeBot::_post_round_wait_time
+    IL_0238 ldc.i4.1 
+    IL_0239 sub 
+    IL_023a stfld GyroscopeBot::_post_round_wait_time
+    IL_023f br -> IL_035c
+    IL_0244 nop 
+    IL_0245 ldstr ""
+    IL_024a stloc.2 
+    IL_024b nop 
+    IL_024c ldarg.0 
+    IL_024d ldarg.0 
+    IL_024e ldfld GyroscopeBot::client
+    IL_0253 call GyroscopeBot::SendEmulatorGameStateToController
+    IL_0258 stloc.s 8
+    IL_025a ldloc.s 8
+    IL_025c callvirt GyroscopeBot+ControllerCommand::get_type
+    IL_0261 stloc.2 
+    IL_0262 ldsfld Global::Config
+    IL_0267 ldfld Config::use_two_controllers
+    IL_026c stloc.s 10
+    IL_026e ldloc.s 10
+    IL_0270 brfalse.s -> IL_02b9
+    IL_0272 nop 
+    IL_0273 nop 
+    IL_0274 ldarg.0 
+    IL_0275 ldarg.0 
+    IL_0276 ldfld GyroscopeBot::client_p2
+    IL_027b call GyroscopeBot::SendEmulatorGameStateToController
+    IL_0280 stloc.s 9
+    IL_0282 nop 
+    IL_0283 ldloc.s 9
+    IL_0285 callvirt GyroscopeBot+ControllerCommand::get_type
+    IL_028a ldloc.2 
+    IL_028b call String::op_Inequality
+    IL_0290 stloc.s 11
+    IL_0292 ldloc.s 11
+    IL_0294 brtrue.s -> IL_0273
+    IL_0296 ldloc.2 
+    IL_0297 ldstr "buttons"
+    IL_029c call String::op_Equality
+    IL_02a1 stloc.s 12
+    IL_02a3 ldloc.s 12
+    IL_02a5 brfalse.s -> IL_02b8
+    IL_02a7 nop 
+    IL_02a8 ldloc.s 8
+    IL_02aa ldloc.s 9
+    IL_02ac callvirt GyroscopeBot+ControllerCommand::get_p2
+    IL_02b1 callvirt GyroscopeBot+ControllerCommand::set_p2
+    IL_02b6 nop 
+    IL_02b7 nop 
+    IL_02b8 nop 
+    IL_02b9 ldloc.2 
+    IL_02ba ldstr "reset"
+    IL_02bf call String::op_Equality
+    IL_02c4 stloc.s 13
+    IL_02c6 ldloc.s 13
+    IL_02c8 brfalse.s -> IL_02f5
+    IL_02ca nop 
+    IL_02cb ldsfld GlobalWin::MainForm
+    IL_02d0 ldloc.s 8
+    IL_02d2 callvirt GyroscopeBot+ControllerCommand::get_savegamepath
+    IL_02d7 ldloc.s 8
+    IL_02d9 callvirt GyroscopeBot+ControllerCommand::get_savegamepath
+    IL_02de call Path::GetFileName
+    IL_02e3 ldc.i4.0 
+    IL_02e4 ldc.i4.0 
+    IL_02e5 callvirt MainForm::LoadState
+    IL_02ea nop 
+    IL_02eb ldarg.0 
+    IL_02ec ldc.i4.1 
+    IL_02ed stfld GyroscopeBot::game_in_progress
+    IL_02f2 nop 
+    IL_02f3 br.s -> IL_0346
+    IL_02f5 ldloc.2 
+    IL_02f6 ldstr "processing"
+    IL_02fb call String::op_Equality
+    IL_0300 stloc.s 14
+    IL_0302 ldloc.s 14
+    IL_0304 brfalse.s -> IL_030a
+    IL_0306 nop 
+    IL_0307 nop 
+    IL_0308 br.s -> IL_0346
+    IL_030a nop 
+    IL_030b ldarg.0 
+    IL_030c ldloc.s 8
+    IL_030e callvirt GyroscopeBot+ControllerCommand::get_p1
+    IL_0313 ldc.i4.1 
+    IL_0314 newobj typespec::.ctor
+    IL_0319 call GyroscopeBot::SetJoypadButtons
+    IL_031e nop 
+    IL_031f ldsfld Global::Config
+    IL_0324 ldfld Config::use_two_controllers
+    IL_0329 stloc.s 15
+    IL_032b ldloc.s 15
+    IL_032d brfalse.s -> IL_0345
+    IL_032f nop 
+    IL_0330 ldarg.0 
+    IL_0331 ldloc.s 8
+    IL_0333 callvirt GyroscopeBot+ControllerCommand::get_p2
+    IL_0338 ldc.i4.2 
+    IL_0339 newobj typespec::.ctor
+    IL_033e call GyroscopeBot::SetJoypadButtons
+    IL_0343 nop 
+    IL_0344 nop 
+    IL_0345 nop 
+    IL_0346 nop 
+    IL_0347 ldloc.2 
+    IL_0348 ldstr "processing"
+    IL_034d call String::op_Equality
+    IL_0352 stloc.s 16
+    IL_0354 ldloc.s 16
+    IL_0356 brtrue -> IL_024b
+    IL_035b nop 
+    IL_035c ret 
+
+  ---- METHOD GyroscopeBot::StartBot  rva=86300
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBot::CanStart
+    IL_0007 ldc.i4.0 
+    IL_0008 ceq 
+    IL_000a stloc.0 
+    IL_000b ldloc.0 
+    IL_000c brfalse.s -> IL_001f
+    IL_000e nop 
+    IL_000f ldstr "Unable to run with current settings"
+    IL_0014 call MessageBox::Show
+    IL_0019 pop 
+    IL_001a br -> IL_01d9
+    IL_001f ldarg.0 
+    IL_0020 ldc.i4.1 
+    IL_0021 stfld GyroscopeBot::_isBotting
+    IL_0026 ldarg.0 
+    IL_0027 ldfld GyroscopeBot::RunBtn
+    IL_002c ldc.i4.0 
+    IL_002d callvirt Control::set_Visible
+    IL_0032 nop 
+    IL_0033 ldarg.0 
+    IL_0034 ldfld GyroscopeBot::StopBtn
+    IL_0039 ldc.i4.1 
+    IL_003a callvirt Control::set_Visible
+    IL_003f nop 
+    IL_0040 ldarg.0 
+    IL_0041 ldarg.0 
+    IL_0042 ldsfld Global::Config
+    IL_0047 ldfld Config::controller_ip
+    IL_004c ldsfld Global::Config
+    IL_0051 ldfld Config::controller_port
+    IL_0056 call GyroscopeBot::CreateTCPClient
+    IL_005b stfld GyroscopeBot::client
+    IL_0060 ldsfld Global::Config
+    IL_0065 ldfld Config::use_two_controllers
+    IL_006a stloc.1 
+    IL_006b ldloc.1 
+    IL_006c brfalse.s -> IL_0090
+    IL_006e nop 
+    IL_006f ldarg.0 
+    IL_0070 ldarg.0 
+    IL_0071 ldsfld Global::Config
+    IL_0076 ldfld Config::controller_ip_p2
+    IL_007b ldsfld Global::Config
+    IL_0080 ldfld Config::controller_port_p2
+    IL_0085 call GyroscopeBot::CreateTCPClient
+    IL_008a stfld GyroscopeBot::client_p2
+    IL_008f nop 
+    IL_0090 ldsfld Global::Config
+    IL_0095 ldc.i4.0 
+    IL_0096 stfld Config::SoundEnabled
+    IL_009b ldsfld GlobalWin::MainForm
+    IL_00a0 callvirt MainForm::UnpauseEmulator
+    IL_00a5 nop 
+    IL_00a6 ldarg.0 
+    IL_00a7 call GyroscopeBot::SetMaxSpeed
+    IL_00ac nop 
+    IL_00ad ldsfld Global::Config
+    IL_00b2 ldfld Config::emulator_speed_percent
+    IL_00b7 ldc.i4 6399 (0x18ff)
+    IL_00bc ceq 
+    IL_00be ldc.i4.0 
+    IL_00bf ceq 
+    IL_00c1 stloc.2 
+    IL_00c2 ldloc.2 
+    IL_00c3 brfalse.s -> IL_00ce
+    IL_00c5 nop 
+    IL_00c6 ldarg.0 
+    IL_00c7 call GyroscopeBot::SetNormalSpeed
+    IL_00cc nop 
+    IL_00cd nop 
+    IL_00ce ldsfld GlobalWin::MainForm
+    IL_00d3 ldsfld Global::Config
+    IL_00d8 ldfld Config::emulator_speed_percent
+    IL_00dd callvirt MainForm::ClickSpeedItem
+    IL_00e2 nop 
+    IL_00e3 ldarg.0 
+    IL_00e4 call GyroscopeBot::UpdateBotStatusIcon
+    IL_00e9 nop 
+    IL_00ea ldarg.0 
+    IL_00eb ldfld GyroscopeBot::MessageLabel
+    IL_00f0 ldstr "Running..."
+    IL_00f5 callvirt ToolStripItem::set_Text
+    IL_00fa nop 
+    IL_00fb ldarg.0 
+    IL_00fc ldsfld Global::MovieSession
+    IL_0101 callvirt IMovieSession::LogGeneratorInstance
+    IL_0106 stfld GyroscopeBot::_logGenerator
+    IL_010b ldarg.0 
+    IL_010c ldfld GyroscopeBot::_logGenerator
+    IL_0111 ldsfld Global::ClickyVirtualPadController
+    IL_0116 callvirt ILogEntryGenerator::SetSource
+    IL_011b nop 
+    IL_011c ldarg.0 
+    IL_011d ldsfld Global::Config
+    IL_0122 ldfld Config::round_over_delay
+    IL_0127 stfld GyroscopeBot::_post_round_wait_time
+    IL_012c ldsfld GlobalWin::OSD
+    IL_0131 ldc.i4.s 13
+    IL_0133 newarr Object
+    IL_0138 dup 
+    IL_0139 ldc.i4.0 
+    IL_013a ldstr "Game #: 0 Last Result: N/A P1 Wins-Losses: "
+    IL_013f stelem.ref 
+    IL_0140 dup 
+    IL_0141 ldc.i4.1 
+    IL_0142 ldarg.0 
+    IL_0143 ldfld GyroscopeBot::_wins
+    IL_0148 box Int32
+    IL_014d stelem.ref 
+    IL_014e dup 
+    IL_014f ldc.i4.2 
+    IL_0150 ldstr "-"
+    IL_0155 stelem.ref 
+    IL_0156 dup 
+    IL_0157 ldc.i4.3 
+    IL_0158 ldarg.0 
+    IL_0159 ldfld GyroscopeBot::_losses
+    IL_015e box Int32
+    IL_0163 stelem.ref 
+    IL_0164 dup 
+    IL_0165 ldc.i4.4 
+    IL_0166 ldstr " ("
+    IL_016b stelem.ref 
+    IL_016c dup 
+    IL_016d ldc.i4.5 
+    IL_016e ldarg.0 
+    IL_016f ldfld GyroscopeBot::_winsToLosses
+    IL_0174 box Single
+    IL_0179 stelem.ref 
+    IL_017a dup 
+    IL_017b ldc.i4.6 
+    IL_017c ldstr ") P2 Wins-Losses: "
+    IL_0181 stelem.ref 
+    IL_0182 dup 
+    IL_0183 ldc.i4.7 
+    IL_0184 ldarg.0 
+    IL_0185 ldfld GyroscopeBot::_p2_wins
+    IL_018a box Int32
+    IL_018f stelem.ref 
+    IL_0190 dup 
+    IL_0191 ldc.i4.8 
+    IL_0192 ldstr "-"
+    IL_0197 stelem.ref 
+    IL_0198 dup 
+    IL_0199 ldc.i4.s 9
+    IL_019b ldarg.0 
+    IL_019c ldfld GyroscopeBot::_p2_losses
+    IL_01a1 box Int32
+    IL_01a6 stelem.ref 
+    IL_01a7 dup 
+    IL_01a8 ldc.i4.s 10
+    IL_01aa ldstr "("
+    IL_01af stelem.ref 
+    IL_01b0 dup 
+    IL_01b1 ldc.i4.s 11
+    IL_01b3 ldarg.0 
+    IL_01b4 ldfld GyroscopeBot::_p2_winsToLosses
+    IL_01b9 box Single
+    IL_01be stelem.ref 
+    IL_01bf dup 
+    IL_01c0 ldc.i4.s 12
+    IL_01c2 ldstr ")"
+    IL_01c7 stelem.ref 
+    IL_01c8 call String::Concat
+    IL_01cd ldarg.0 
+    IL_01ce ldfld GyroscopeBot::_OSDMessageTimeInSeconds
+    IL_01d3 callvirt OSDManager::AddMessageForTime
+    IL_01d8 nop 
+    IL_01d9 ret 
+
+  ---- METHOD GyroscopeBot::CanStart  rva=864e8
+    IL_0000 nop 
+    IL_0001 ldc.i4.1 
+    IL_0002 stloc.0 
+    IL_0003 br.s -> IL_0005
+    IL_0005 ldloc.0 
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::StopBot  rva=864fc
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::RunBtn
+    IL_0007 ldc.i4.1 
+    IL_0008 callvirt Control::set_Visible
+    IL_000d nop 
+    IL_000e ldarg.0 
+    IL_000f ldfld GyroscopeBot::StopBtn
+    IL_0014 ldc.i4.0 
+    IL_0015 callvirt Control::set_Visible
+    IL_001a nop 
+    IL_001b ldarg.0 
+    IL_001c ldc.i4.0 
+    IL_001d stfld GyroscopeBot::_isBotting
+    IL_0022 ldsfld GlobalWin::MainForm
+    IL_0027 callvirt MainForm::PauseEmulator
+    IL_002c nop 
+    IL_002d ldarg.0 
+    IL_002e call GyroscopeBot::SetNormalSpeed
+    IL_0033 nop 
+    IL_0034 ldarg.0 
+    IL_0035 call GyroscopeBot::UpdateBotStatusIcon
+    IL_003a nop 
+    IL_003b ldarg.0 
+    IL_003c ldfld GyroscopeBot::MessageLabel
+    IL_0041 ldstr "Bot stopped"
+    IL_0046 callvirt ToolStripItem::set_Text
+    IL_004b nop 
+    IL_004c ret 
+
+  ---- METHOD GyroscopeBot::UpdateBotStatusIcon  rva=86558
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBot::_replayMode
+    IL_0007 stloc.0 
+    IL_0008 ldloc.0 
+    IL_0009 brfalse.s -> IL_0031
+    IL_000b nop 
+    IL_000c ldarg.0 
+    IL_000d ldfld GyroscopeBot::BotStatusButton
+    IL_0012 call Resources::get_Play
+    IL_0017 callvirt ToolStripItem::set_Image
+    IL_001c nop 
+    IL_001d ldarg.0 
+    IL_001e ldfld GyroscopeBot::BotStatusButton
+    IL_0023 ldstr "Replaying best result"
+    IL_0028 callvirt ToolStripItem::set_ToolTipText
+    IL_002d nop 
+    IL_002e nop 
+    IL_002f br.s -> IL_0085
+    IL_0031 ldarg.0 
+    IL_0032 ldfld GyroscopeBot::_isBotting
+    IL_0037 stloc.1 
+    IL_0038 ldloc.1 
+    IL_0039 brfalse.s -> IL_0061
+    IL_003b nop 
+    IL_003c ldarg.0 
+    IL_003d ldfld GyroscopeBot::BotStatusButton
+    IL_0042 call Resources::get_RecordHS
+    IL_0047 callvirt ToolStripItem::set_Image
+    IL_004c nop 
+    IL_004d ldarg.0 
+    IL_004e ldfld GyroscopeBot::BotStatusButton
+    IL_0053 ldstr "Botting in progress"
+    IL_0058 callvirt ToolStripItem::set_ToolTipText
+    IL_005d nop 
+    IL_005e nop 
+    IL_005f br.s -> IL_0085
+    IL_0061 nop 
+    IL_0062 ldarg.0 
+    IL_0063 ldfld GyroscopeBot::BotStatusButton
+    IL_0068 call Resources::get_Pause
+    IL_006d callvirt ToolStripItem::set_Image
+    IL_0072 nop 
+    IL_0073 ldarg.0 
+    IL_0074 ldfld GyroscopeBot::BotStatusButton
+    IL_0079 ldstr "Bot is currently not running"
+    IL_007e callvirt ToolStripItem::set_ToolTipText
+    IL_0083 nop 
+    IL_0084 nop 
+    IL_0085 ret 
+
+  ---- METHOD GyroscopeBot::SetMaxSpeed  rva=865ea
+    IL_0000 nop 
+    IL_0001 ldsfld GlobalWin::MainForm
+    IL_0006 callvirt MainForm::Unthrottle
+    IL_000b nop 
+    IL_000c ret 
+
+  ---- METHOD GyroscopeBot::SetNormalSpeed  rva=865f8
+    IL_0000 nop 
+    IL_0001 ldsfld GlobalWin::MainForm
+    IL_0006 callvirt MainForm::Throttle
+    IL_000b nop 
+    IL_000c ret 
+
+  ---- METHOD GyroscopeBot::Dispose  rva=86608
+    (skipped)
+
+  ---- METHOD GyroscopeBot::InitializeComponent  rva=86640
+    (skipped)
+
+  ---- METHOD GyroscopeBot::BizHawk.Client.EmuHawk.IToolForm.Focus  rva=3b9bb
+    IL_0000 ldarg.0 
+    IL_0001 call Control::Focus
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::BizHawk.Client.EmuHawk.IToolForm.get_ContainsFocus  rva=3b9c3
+    IL_0000 ldarg.0 
+    IL_0001 call Control::get_ContainsFocus
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::BizHawk.Client.EmuHawk.IToolForm.Show  rva=3b9cb
+    IL_0000 ldarg.0 
+    IL_0001 call Control::Show
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::BizHawk.Client.EmuHawk.IToolForm.Close  rva=3b9d3
+    IL_0000 ldarg.0 
+    IL_0001 call Form::Close
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::BizHawk.Client.EmuHawk.IToolForm.get_IsDisposed  rva=3b9db
+    IL_0000 ldarg.0 
+    IL_0001 call Control::get_IsDisposed
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot::BizHawk.Client.EmuHawk.IToolForm.get_IsHandleCreated  rva=3b9e3
+    IL_0000 ldarg.0 
+    IL_0001 call Control::get_IsHandleCreated
+    IL_0006 ret 
+
+==================== TYPE BizHawk.Client.EmuHawk.GyroscopeBotControlsRow
+  FIELD _programmaticallyChangingValues
+  FIELD <ProbabilityChangedCallback>k__BackingField
+  FIELD components
+  FIELD ButtonNameLabel
+  FIELD ProbabilityUpDown
+  FIELD ProbabilitySlider
+
+  ---- METHOD GyroscopeBotControlsRow::.ctor  rva=875c9
+    IL_0000 ldarg.0 
+    IL_0001 ldnull 
+    IL_0002 stfld GyroscopeBotControlsRow::components
+    IL_0007 ldarg.0 
+    IL_0008 call UserControl::.ctor
+    IL_000d nop 
+    IL_000e nop 
+    IL_000f ldarg.0 
+    IL_0010 call GyroscopeBotControlsRow::InitializeComponent
+    IL_0015 nop 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBotControlsRow::get_ProbabilityChangedCallback  rva=875e1
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBotControlsRow::<ProbabilityChangedCallback>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBotControlsRow::set_ProbabilityChangedCallback  rva=875e9
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBotControlsRow::<ProbabilityChangedCallback>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBotControlsRow::get_ButtonName  rva=875f4
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBotControlsRow::ButtonNameLabel
+    IL_0007 callvirt Control::get_Text
+    IL_000c stloc.0 
+    IL_000d br.s -> IL_000f
+    IL_000f ldloc.0 
+    IL_0010 ret 
+
+  ---- METHOD GyroscopeBotControlsRow::set_ButtonName  rva=87611
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBotControlsRow::ButtonNameLabel
+    IL_0007 ldarg.1 
+    IL_0008 callvirt Control::set_Text
+    IL_000d nop 
+    IL_000e ret 
+
+  ---- METHOD GyroscopeBotControlsRow::get_Probability  rva=87624
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBotControlsRow::ProbabilityUpDown
+    IL_0007 callvirt NumericUpDown::get_Value
+    IL_000c call Decimal::op_Explicit
+    IL_0011 conv.r8 
+    IL_0012 stloc.0 
+    IL_0013 br.s -> IL_0015
+    IL_0015 ldloc.0 
+    IL_0016 ret 
+
+  ---- METHOD GyroscopeBotControlsRow::set_Probability  rva=87647
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBotControlsRow::ProbabilityUpDown
+    IL_0007 ldarg.1 
+    IL_0008 call Decimal::op_Explicit
+    IL_000d callvirt NumericUpDown::set_Value
+    IL_0012 nop 
+    IL_0013 ret 
+
+  ---- METHOD GyroscopeBotControlsRow::ProbabilityUpDown_ValueChanged  rva=8765c
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBotControlsRow::_programmaticallyChangingValues
+    IL_0007 ldc.i4.0 
+    IL_0008 ceq 
+    IL_000a stloc.0 
+    IL_000b ldloc.0 
+    IL_000c brfalse.s -> IL_0041
+    IL_000e nop 
+    IL_000f ldarg.0 
+    IL_0010 ldc.i4.1 
+    IL_0011 stfld GyroscopeBotControlsRow::_programmaticallyChangingValues
+    IL_0016 ldarg.0 
+    IL_0017 ldfld GyroscopeBotControlsRow::ProbabilitySlider
+    IL_001c ldarg.0 
+    IL_001d ldfld GyroscopeBotControlsRow::ProbabilityUpDown
+    IL_0022 callvirt NumericUpDown::get_Value
+    IL_0027 call Decimal::op_Explicit
+    IL_002c callvirt TrackBar::set_Value
+    IL_0031 nop 
+    IL_0032 ldarg.0 
+    IL_0033 call GyroscopeBotControlsRow::ChangedCallback
+    IL_0038 nop 
+    IL_0039 ldarg.0 
+    IL_003a ldc.i4.0 
+    IL_003b stfld GyroscopeBotControlsRow::_programmaticallyChangingValues
+    IL_0040 nop 
+    IL_0041 ret 
+
+  ---- METHOD GyroscopeBotControlsRow::ProbabilitySlider_ValueChanged  rva=876ac
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 ldfld GyroscopeBotControlsRow::_programmaticallyChangingValues
+    IL_0007 ldc.i4.0 
+    IL_0008 ceq 
+    IL_000a stloc.0 
+    IL_000b ldloc.0 
+    IL_000c brfalse.s -> IL_0041
+    IL_000e nop 
+    IL_000f ldarg.0 
+    IL_0010 ldc.i4.1 
+    IL_0011 stfld GyroscopeBotControlsRow::_programmaticallyChangingValues
+    IL_0016 ldarg.0 
+    IL_0017 ldfld GyroscopeBotControlsRow::ProbabilityUpDown
+    IL_001c ldarg.0 
+    IL_001d ldfld GyroscopeBotControlsRow::ProbabilitySlider
+    IL_0022 callvirt TrackBar::get_Value
+    IL_0027 call Decimal::op_Implicit
+    IL_002c callvirt NumericUpDown::set_Value
+    IL_0031 nop 
+    IL_0032 ldarg.0 
+    IL_0033 call GyroscopeBotControlsRow::ChangedCallback
+    IL_0038 nop 
+    IL_0039 ldarg.0 
+    IL_003a ldc.i4.0 
+    IL_003b stfld GyroscopeBotControlsRow::_programmaticallyChangingValues
+    IL_0040 nop 
+    IL_0041 ret 
+
+  ---- METHOD GyroscopeBotControlsRow::ChangedCallback  rva=876fc
+    IL_0000 nop 
+    IL_0001 ldarg.0 
+    IL_0002 call GyroscopeBotControlsRow::get_ProbabilityChangedCallback
+    IL_0007 ldnull 
+    IL_0008 cgt.un 
+    IL_000a stloc.0 
+    IL_000b ldloc.0 
+    IL_000c brfalse.s -> IL_001c
+    IL_000e nop 
+    IL_000f ldarg.0 
+    IL_0010 call GyroscopeBotControlsRow::get_ProbabilityChangedCallback
+    IL_0015 callvirt Action::Invoke
+    IL_001a nop 
+    IL_001b nop 
+    IL_001c ret 
+
+  ---- METHOD GyroscopeBotControlsRow::Dispose  rva=87728
+    (skipped)
+
+  ---- METHOD GyroscopeBotControlsRow::InitializeComponent  rva=87760
+    (skipped)
+
+==================== TYPE .GyroscopeBot+GyroscopeBotSettings
+  FIELD <RecentBotFiles>k__BackingField
+  FIELD <TurboWhenBotting>k__BackingField
+
+  ---- METHOD GyroscopeBot+GyroscopeBotSettings::.ctor  rva=137d93
+    IL_0000 ldarg.0 
+    IL_0001 call Object::.ctor
+    IL_0006 nop 
+    IL_0007 nop 
+    IL_0008 ldarg.0 
+    IL_0009 newobj RecentFiles::.ctor
+    IL_000e call GyroscopeBot+GyroscopeBotSettings::set_RecentBotFiles
+    IL_0013 nop 
+    IL_0014 ldarg.0 
+    IL_0015 ldc.i4.1 
+    IL_0016 call GyroscopeBot+GyroscopeBotSettings::set_TurboWhenBotting
+    IL_001b nop 
+    IL_001c ret 
+
+  ---- METHOD GyroscopeBot+GyroscopeBotSettings::get_RecentBotFiles  rva=137db1
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GyroscopeBotSettings::<RecentBotFiles>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GyroscopeBotSettings::set_RecentBotFiles  rva=137db9
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GyroscopeBotSettings::<RecentBotFiles>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+GyroscopeBotSettings::get_TurboWhenBotting  rva=137dc2
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GyroscopeBotSettings::<TurboWhenBotting>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GyroscopeBotSettings::set_TurboWhenBotting  rva=137dca
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GyroscopeBotSettings::<TurboWhenBotting>k__BackingField
+    IL_0007 ret 
+
+==================== TYPE .GyroscopeBot+PlayerState
+  FIELD <character>k__BackingField
+  FIELD <health>k__BackingField
+  FIELD <x>k__BackingField
+  FIELD <y>k__BackingField
+  FIELD <jumping>k__BackingField
+  FIELD <crouching>k__BackingField
+  FIELD <buttons>k__BackingField
+  FIELD <in_move>k__BackingField
+  FIELD <move>k__BackingField
+
+  ---- METHOD GyroscopeBot+PlayerState::.ctor  rva=25c7
+    IL_0000 ldarg.0 
+    IL_0001 call Object::.ctor
+    IL_0006 nop 
+    IL_0007 nop 
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::get_character  rva=137dd3
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+PlayerState::<character>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::set_character  rva=137ddb
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+PlayerState::<character>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::get_health  rva=137de4
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+PlayerState::<health>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::set_health  rva=137dec
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+PlayerState::<health>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::get_x  rva=137df5
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+PlayerState::<x>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::set_x  rva=137dfd
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+PlayerState::<x>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::get_y  rva=137e06
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+PlayerState::<y>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::set_y  rva=137e0e
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+PlayerState::<y>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::get_jumping  rva=137e17
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+PlayerState::<jumping>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::set_jumping  rva=137e1f
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+PlayerState::<jumping>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::get_crouching  rva=137e28
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+PlayerState::<crouching>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::set_crouching  rva=137e30
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+PlayerState::<crouching>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::get_buttons  rva=137e39
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+PlayerState::<buttons>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::set_buttons  rva=137e41
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+PlayerState::<buttons>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::get_in_move  rva=137e4a
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+PlayerState::<in_move>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::set_in_move  rva=137e52
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+PlayerState::<in_move>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::get_move  rva=137e5b
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+PlayerState::<move>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+PlayerState::set_move  rva=137e63
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+PlayerState::<move>k__BackingField
+    IL_0007 ret 
+
+==================== TYPE .GyroscopeBot+GameState
+  FIELD <p1>k__BackingField
+  FIELD <p2>k__BackingField
+  FIELD <frame>k__BackingField
+  FIELD <timer>k__BackingField
+  FIELD <result>k__BackingField
+  FIELD <round_started>k__BackingField
+  FIELD <round_over>k__BackingField
+  FIELD <height_delta>k__BackingField
+  FIELD <width_delta>k__BackingField
+
+  ---- METHOD GyroscopeBot+GameState::.ctor  rva=25c7
+    IL_0000 ldarg.0 
+    IL_0001 call Object::.ctor
+    IL_0006 nop 
+    IL_0007 nop 
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot+GameState::get_p1  rva=137e6c
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GameState::<p1>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GameState::set_p1  rva=137e74
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GameState::<p1>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+GameState::get_p2  rva=137e7d
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GameState::<p2>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GameState::set_p2  rva=137e85
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GameState::<p2>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+GameState::get_frame  rva=137e8e
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GameState::<frame>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GameState::set_frame  rva=137e96
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GameState::<frame>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+GameState::get_timer  rva=137e9f
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GameState::<timer>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GameState::set_timer  rva=137ea7
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GameState::<timer>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+GameState::get_result  rva=137eb0
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GameState::<result>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GameState::set_result  rva=137eb8
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GameState::<result>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+GameState::get_round_started  rva=137ec1
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GameState::<round_started>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GameState::set_round_started  rva=137ec9
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GameState::<round_started>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+GameState::get_round_over  rva=137ed2
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GameState::<round_over>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GameState::set_round_over  rva=137eda
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GameState::<round_over>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+GameState::get_height_delta  rva=137ee3
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GameState::<height_delta>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GameState::set_height_delta  rva=137eeb
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GameState::<height_delta>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+GameState::get_width_delta  rva=137ef4
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+GameState::<width_delta>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+GameState::set_width_delta  rva=137efc
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+GameState::<width_delta>k__BackingField
+    IL_0007 ret 
+
+==================== TYPE .GyroscopeBot+ControllerCommand
+  FIELD <type>k__BackingField
+  FIELD <p1>k__BackingField
+  FIELD <p2>k__BackingField
+  FIELD <player_count>k__BackingField
+  FIELD <savegamepath>k__BackingField
+
+  ---- METHOD GyroscopeBot+ControllerCommand::.ctor  rva=25c7
+    IL_0000 ldarg.0 
+    IL_0001 call Object::.ctor
+    IL_0006 nop 
+    IL_0007 nop 
+    IL_0008 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::get_type  rva=137f05
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+ControllerCommand::<type>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::set_type  rva=137f0d
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+ControllerCommand::<type>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::get_p1  rva=137f16
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+ControllerCommand::<p1>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::set_p1  rva=137f1e
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+ControllerCommand::<p1>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::get_p2  rva=137f27
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+ControllerCommand::<p2>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::set_p2  rva=137f2f
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+ControllerCommand::<p2>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::get_player_count  rva=137f38
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+ControllerCommand::<player_count>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::set_player_count  rva=137f40
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+ControllerCommand::<player_count>k__BackingField
+    IL_0007 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::get_savegamepath  rva=137f49
+    IL_0000 ldarg.0 
+    IL_0001 ldfld GyroscopeBot+ControllerCommand::<savegamepath>k__BackingField
+    IL_0006 ret 
+
+  ---- METHOD GyroscopeBot+ControllerCommand::set_savegamepath  rva=137f51
+    IL_0000 ldarg.0 
+    IL_0001 ldarg.1 
+    IL_0002 stfld GyroscopeBot+ControllerCommand::<savegamepath>k__BackingField
+    IL_0007 ret 
