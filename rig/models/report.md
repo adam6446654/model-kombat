@@ -1,28 +1,30 @@
-# Candidate report (2026-10-15 19:59, 82 min)
+# Candidate report (2026-10-15 22:26, 90 min)
 
 | rank | model | score | league | hardest CPU | default CPU |
 |---|---|---|---|---|---|
-| 1 | ppo2_it290 | 0.699 | 41/56 | 11/24 | 21/24 |
-| 2 | ppo2_it190 | 0.655 | 36/56 | 11/24 | 21/24 |
-| 3 | ppo2_it310 | 0.646 | 35/56 | 12/24 | 20/24 |
-| 4 | ppo2_it060 | 0.573 | 28/56 | 10/24 | 21/24 |
-| 5 | ppo2_it300 | 0.567 | 32/56 | 7/24 | 20/24 |
-| 6 | ppo2_it020 | 0.552 | 21/56 | 17/24 | 18/24 |
-| 7 | w_dg2_64 | 0.493 | 19/56 | 10/24 | 21/24 |
+| 1 | ppo2_it290 | 0.747 | 53/64 | 11/24 | 21/24 |
+| 2 | ppo2_it390 | 0.628 | 39/64 | 9/24 | 22/24 |
+| 3 | ppo2_it060 | 0.604 | 36/64 | 10/24 | 21/24 |
+| 4 | ppo2_it190 | 0.591 | 33/64 | 11/24 | 21/24 |
+| 5 | ppo2_it410 | 0.570 | 33/64 | 9/24 | 21/24 |
+| 6 | ppo2_it020 | 0.568 | 26/64 | 17/24 | 18/24 |
+| 7 | ppo2_it400 | 0.562 | 28/64 | 12/24 | 21/24 |
+| 8 | w_dg2_64 | 0.464 | 18/64 | 10/24 | 21/24 |
 
 League table (row beat column):
 
 ```
-league after 2140s (row beat column / rounds played between them)
-            ppo2_it0 ppo2_it0 w_dg2_64 ppo2_it2 ppo2_it3 ppo2_it3 ppo2_it1 teacher    total
-ppo2_it020    -       4/8      4/8      1/8      1/8      2/8      1/8      8/8       21/56 (38%)
-ppo2_it060   4/8       -       6/8      2/8      5/8      4/8      3/8      4/8       28/56 (50%)
-w_dg2_64     4/8      2/8       -       0/8      4/8      3/8      0/8      6/8       19/56 (34%)
-ppo2_it290   6/8      6/8      8/8       -       4/8      5/8      5/8      7/8       41/56 (73%)
-ppo2_it300   7/8      3/8      4/8      4/8       -       3/8      5/8      6/8       32/56 (57%)
-ppo2_it310   6/8      4/8      5/8      3/8      4/8       -       5/8      8/8       35/56 (62%)
-ppo2_it190   7/8      5/8      8/8      3/8      3/8      3/8       -       7/8       36/56 (64%)
-teacher      0/8      4/8      2/8      1/8      2/8      0/8      1/8       -        10/56 (18%)
+league after 2558s (row beat column / rounds played between them)
+            ppo2_it0 ppo2_it0 w_dg2_64 ppo2_it3 ppo2_it4 ppo2_it4 ppo2_it2 ppo2_it1 teacher    total
+ppo2_it020    -       4/8      4/8      2/8      2/8      5/8      0/8      3/8      6/8       26/64 (41%)
+ppo2_it060   4/8       -       6/8      4/8      4/8      4/8      3/8      4/8      7/8       36/64 (56%)
+w_dg2_64     4/8      2/8       -       0/8      4/8      3/8      0/8      0/8      5/8       18/64 (28%)
+ppo2_it390   6/8      4/8      8/8       -       3/8      4/8      2/8      5/8      7/8       39/64 (61%)
+ppo2_it400   6/8      3/8      4/8      3/8       -       1/8      0/8      4/8      7/8       28/64 (44%)
+ppo2_it410   3/8      2/8      5/8      3/8      7/8       -       0/8      6/8      7/8       33/64 (52%)
+ppo2_it290   6/8      5/8      8/8      6/8      8/8      8/8       -       6/8      6/8       53/64 (83%)
+ppo2_it190   5/8      4/8      8/8      1/8      4/8      2/8      2/8       -       7/8       33/64 (52%)
+teacher      2/8      1/8      3/8      1/8      1/8      1/8      2/8      1/8       -        12/64 (19%)
 ```
 
 Gauntlets for models/ppo2_it020.py:
@@ -118,6 +120,99 @@ vs CPU Vega     2/2   hp 45 -   3   138 -   0
 total 21/24
 ```
 
+Gauntlets for models/ppo2_it390.py:
+```
+vs CPU Ryu      0/2   hp 47 -  49   0 -  89
+vs CPU E.Honda  1/2   hp 0 -  35   39 -   0
+vs CPU Blanka   1/2   hp 113 -  35   0 -  29
+vs CPU Guile    1/2   hp 0 -  57   83 -  58
+vs CPU Ken      1/2   hp 0 -  50   48 -   0
+vs CPU Chun-Li  0/2   hp 42 -  83   42 -  83
+vs CPU Zangief  0/2   hp 0 -  97   0 -  85
+vs CPU Dhalsim  0/2   hp 13 -  36   3 -   3
+vs CPU M.Bison  0/2   hp 0 - 108   0 - 129
+vs CPU Sagat    2/2   hp 150 -  21   5 -   4
+vs CPU Balrog   2/2   hp 73 -   0   73 -   0
+vs CPU Vega     1/2   hp 84 -  99   71 -   3
+total 9/24
+---
+vs CPU Ryu      2/2   hp 101 -   0   11 -   8
+vs CPU E.Honda  2/2   hp 92 -   0   105 -   0
+vs CPU Blanka   2/2   hp 171 -   0   168 -   0
+vs CPU Guile    2/2   hp 147 -   0   151 -   3
+vs CPU Ken      2/2   hp 119 -   0   171 -   0
+vs CPU Chun-Li  2/2   hp 96 -   2   136 -   0
+vs CPU Zangief  2/2   hp 93 -   0   176 -   0
+vs CPU Dhalsim  2/2   hp 99 -   0   176 -   0
+vs CPU M.Bison  0/2   hp 0 - 115   0 - 143
+vs CPU Sagat    2/2   hp 122 -   0   37 -   2
+vs CPU Balrog   2/2   hp 79 -   0   79 -   0
+vs CPU Vega     2/2   hp 77 -   0   58 -  25
+total 22/24
+```
+
+Gauntlets for models/ppo2_it400.py:
+```
+vs CPU Ryu      1/2   hp 84 -  13   0 -  66
+vs CPU E.Honda  2/2   hp 8 -   0   121 -   3
+vs CPU Blanka   1/2   hp 11 -  17   43 -   2
+vs CPU Guile    2/2   hp 104 -  53   98 -  91
+vs CPU Ken      2/2   hp 53 -   0   5 -   0
+vs CPU Chun-Li  0/2   hp 8 -  75   8 -  75
+vs CPU Zangief  0/2   hp 0 - 138   0 -  66
+vs CPU Dhalsim  1/2   hp 8 -  76   20 -  15
+vs CPU M.Bison  0/2   hp 0 - 118   0 - 113
+vs CPU Sagat    0/2   hp 0 -  61   53 -  53
+vs CPU Balrog   2/2   hp 158 -   0   158 -   0
+vs CPU Vega     1/2   hp 108 -  11   0 -  30
+total 12/24
+---
+vs CPU Ryu      2/2   hp 48 -   3   150 -   0
+vs CPU E.Honda  2/2   hp 157 -   0   159 -   0
+vs CPU Blanka   2/2   hp 59 -   0   172 -   0
+vs CPU Guile    2/2   hp 108 -   0   116 -   0
+vs CPU Ken      2/2   hp 62 -   0   150 -   0
+vs CPU Chun-Li  2/2   hp 124 -   0   120 -   0
+vs CPU Zangief  2/2   hp 131 -   0   86 -   0
+vs CPU Dhalsim  2/2   hp 166 -   0   111 -   0
+vs CPU M.Bison  0/2   hp 0 -  44   0 -  16
+vs CPU Sagat    2/2   hp 140 -   7   122 -   0
+vs CPU Balrog   2/2   hp 149 -   0   149 -   0
+vs CPU Vega     1/2   hp 92 -  12   10 -  27
+total 21/24
+```
+
+Gauntlets for models/ppo2_it410.py:
+```
+vs CPU Ryu      0/2   hp 1 -  73   33 -  71
+vs CPU E.Honda  2/2   hp 13 -   6   96 -   0
+vs CPU Blanka   1/2   hp 151 -   0   7 -  67
+vs CPU Guile    1/2   hp 107 -   0   12 -  97
+vs CPU Ken      2/2   hp 102 -   0   80 -   0
+vs CPU Chun-Li  0/2   hp 21 -  98   21 -  98
+vs CPU Zangief  0/2   hp 0 -  98   0 -  40
+vs CPU Dhalsim  0/2   hp 0 - 158   0 - 138
+vs CPU M.Bison  0/2   hp 0 -  75   0 - 155
+vs CPU Sagat    1/2   hp 4 -  94   113 -  52
+vs CPU Balrog   0/2   hp 0 -   1   0 -   1
+vs CPU Vega     2/2   hp 41 -  12   98 -  34
+total 9/24
+---
+vs CPU Ryu      1/2   hp 62 -   1   0 -  27
+vs CPU E.Honda  2/2   hp 18 -   0   15 -   0
+vs CPU Blanka   2/2   hp 112 -   0   140 -   0
+vs CPU Guile    2/2   hp 156 -   0   161 -   0
+vs CPU Ken      0/2   hp 0 -  16   0 -  22
+vs CPU Chun-Li  2/2   hp 70 -   0   126 -  26
+vs CPU Zangief  2/2   hp 176 -   0   132 -   0
+vs CPU Dhalsim  2/2   hp 109 -   0   48 -   7
+vs CPU M.Bison  2/2   hp 9 -   0   1 -   0
+vs CPU Sagat    2/2   hp 93 -  50   125 -   0
+vs CPU Balrog   2/2   hp 147 -   0   147 -   0
+vs CPU Vega     2/2   hp 82 -   0   26 -   6
+total 21/24
+```
+
 Gauntlets for models/ppo2_it290.py:
 ```
 vs CPU Ryu      0/2   hp 0 - 135   0 - 158
@@ -147,68 +242,6 @@ vs CPU Sagat    1/2   hp 0 -   4   107 -  23
 vs CPU Balrog   2/2   hp 105 -   0   105 -   0
 vs CPU Vega     2/2   hp 105 -   7   109 -   0
 total 21/24
-```
-
-Gauntlets for models/ppo2_it300.py:
-```
-vs CPU Ryu      0/2   hp 0 - 172   8 -  54
-vs CPU E.Honda  2/2   hp 56 -  10   88 -  21
-vs CPU Blanka   1/2   hp 126 -   0   0 -  77
-vs CPU Guile    1/2   hp 10 -  18   146 -  11
-vs CPU Ken      0/2   hp 11 -  23   0 - 143
-vs CPU Chun-Li  0/2   hp 0 - 134   0 - 134
-vs CPU Zangief  0/2   hp 0 - 106   0 -  74
-vs CPU Dhalsim  0/2   hp 0 -  85   1 -  39
-vs CPU M.Bison  0/2   hp 0 -  98   0 - 131
-vs CPU Sagat    0/2   hp 0 -  44   13 -  18
-vs CPU Balrog   2/2   hp 10 -   0   10 -   0
-vs CPU Vega     1/2   hp 118 -  46   38 -  59
-total 7/24
----
-vs CPU Ryu      2/2   hp 158 -   0   116 -   0
-vs CPU E.Honda  2/2   hp 96 -   1   116 -   0
-vs CPU Blanka   2/2   hp 144 -   0   132 -   0
-vs CPU Guile    2/2   hp 94 -   0   154 -   0
-vs CPU Ken      2/2   hp 33 -   0   55 -   0
-vs CPU Chun-Li  1/2   hp 102 -   0   8 -  41
-vs CPU Zangief  2/2   hp 176 -   0   131 -   0
-vs CPU Dhalsim  2/2   hp 172 -   0   122 -   0
-vs CPU M.Bison  0/2   hp 0 - 171   0 -  68
-vs CPU Sagat    1/2   hp 88 -   0   44 -  49
-vs CPU Balrog   2/2   hp 147 -   0   147 -   0
-vs CPU Vega     2/2   hp 115 -  42   22 -   0
-total 20/24
-```
-
-Gauntlets for models/ppo2_it310.py:
-```
-vs CPU Ryu      1/2   hp 0 -  99   36 -  11
-vs CPU E.Honda  2/2   hp 78 -   0   115 -   9
-vs CPU Blanka   2/2   hp 54 -  25   78 -  15
-vs CPU Guile    1/2   hp 68 -  85   95 -  44
-vs CPU Ken      0/2   hp 0 -  51   0 -  56
-vs CPU Chun-Li  2/2   hp 46 -  36   46 -  36
-vs CPU Zangief  0/2   hp 0 -  45   0 -  53
-vs CPU Dhalsim  1/2   hp 88 -  72   20 -  44
-vs CPU M.Bison  0/2   hp 0 -  67   0 - 173
-vs CPU Sagat    0/2   hp 10 -  77   0 - 110
-vs CPU Balrog   2/2   hp 28 -   0   28 -   0
-vs CPU Vega     1/2   hp 40 -  53   60 -  32
-total 12/24
----
-vs CPU Ryu      2/2   hp 97 -   0   122 -   0
-vs CPU E.Honda  2/2   hp 23 -   0   108 -   0
-vs CPU Blanka   2/2   hp 57 -   0   171 -   0
-vs CPU Guile    1/2   hp 82 -  91   119 -   0
-vs CPU Ken      2/2   hp 9 -   1   96 -   3
-vs CPU Chun-Li  2/2   hp 114 -   1   95 -   9
-vs CPU Zangief  2/2   hp 130 -   0   132 -   0
-vs CPU Dhalsim  2/2   hp 24 -   0   100 -   0
-vs CPU M.Bison  0/2   hp 0 -  82   0 -  17
-vs CPU Sagat    1/2   hp 37 -  65   154 -   0
-vs CPU Balrog   2/2   hp 132 -   0   132 -   0
-vs CPU Vega     2/2   hp 87 -   0   97 -   0
-total 20/24
 ```
 
 Gauntlets for models/ppo2_it190.py:
