@@ -157,15 +157,23 @@ and its opponent statistics passed integrity/finite-value checks. Iteration
 recorded the interrupted session before attempting recovery. A stale status
 file alone is not live-process evidence.
 
+Recovery validation passed on the current execution environment: real-game
+round with zero fallbacks and ALL GATES PASSED. A bounded resume advanced
+185 -> 186 at 2026-10-15 21:21:03 PKT, producing 9,073 decision samples across
+four real-game rounds in 34 seconds with no worker failures. Checkpoint 185
+was rescued to the private branch before resuming; checkpoint 186 is packaged
+and saved before restarting the supervisor. This verifies current execution,
+not guaranteed unattended process survival.
+
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
 Started: 2026-10-15T20:12:41.032389+05:00
-Updated: 2026-10-15T21:19:47.867824+05:00
-State: checkpoint 185 recovered after execution-session loss
+Updated: 2026-10-15T21:21:46.091422+05:00
+State: recovery verified at iteration 186; training resuming
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
-Checkpoint: ppo2 iteration 185 (original handoff iteration 112)
+Checkpoint: ppo2 iteration 186 (original handoff iteration 112)
 Private preservation branch: cloud/ppo2-20261015-2014
 Remote uploads enabled: True
 
@@ -188,17 +196,18 @@ remains active. A future task must restore the saved private branch checkpoint.
 <!-- cloud-package-state -->
 ## Latest packaged state
 
-Packaged: 2026-10-15T21:05:28.327414+05:00
+Packaged: 2026-10-15T21:21:46.121881+05:00
 Machine: Linux-6.18.44-x86_64-with-glibc2.41
 Available CPUs: 4
-ppo2 iteration: 172
+ppo2 iteration: 186
 
 Session start/stop times and interruptions: rig/models/cloud_sessions.jsonl
 
-Cloud PPO time: 34.7 seconds/iteration across 60 updates; latest ten: 33.3 seconds/iteration.
+Cloud PPO time: 34.3 seconds/iteration across 74 updates; latest ten: 32.5 seconds/iteration.
 
 Latest hardest-opponent observations:
 
 16:02:47 ppo2 hardest opponents: snap=models/ppo2_it140.py 26%, cpu_c11:none 32%, vs_ryu_ryu:student 32%, cpu_c8:none 32%, snap=models/ppo2_it150.py 40%
+16:09:35 ppo2 hardest opponents: cpu_c11:none 20%, cpu_c8:none 20%, snap=models/ppo2_it140.py 23%, cpu_c9:none 26%, cpu_c1:none 32%
 
 No new evaluation report; no top-three ranking claimed.

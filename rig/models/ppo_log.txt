@@ -244,3 +244,5 @@ RuntimeError: the emulator never connected (did the Lua bridge start?)
 16:11:28 ppo2 it 182  steps   8924  won  2/ 4  return/round -1.02  kl 0.0006  34s  cpu 0/1 snap 1/1 student 1/1 teacher 0/1
 16:12:00 ppo2 it 183  steps   8369  won  3/ 4  return/round +1.92  kl -0.0003  31s  cpu 2/2 snap 0/1 teacher 1/1
 16:12:33 ppo2 it 184  steps   8548  won  3/ 4  return/round +2.23  kl 0.0005  33s  cpu 1/2 snap 1/1 teacher 1/1
+16:20:28 resumed ppo2 at iteration 185
+16:21:03 ppo2 it 185  steps   9073  won  1/ 4  return/round -1.82  kl 0.0021  34s  cpu 0/1 snap 0/1 student 0/1 teacher 1/1
