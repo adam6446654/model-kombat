@@ -1,0 +1,164 @@
+18:57:09 start ppo1 from rig\models\w_dg2_64.py
+18:58:10 it   0  steps  21284  won  2/10  return/round -1.54  kl 0.0000  60s  cpu 0/3 sparring 1/1 student 0/2 teacher 1/4
+18:59:19 it   1  steps  19780  won  5/10  return/round +0.31  kl 0.0000  70s  cpu 1/2 sparring 2/2 student 1/2 teacher 1/4
+19:00:20 it   2  steps  15462  won  2/10  return/round -1.40  kl 0.0004  61s  cpu 0/6 sparring 2/2 student 0/1 teacher 0/1
+19:01:16 it   3  steps  14669  won  5/10  return/round -0.69  kl 0.0003  56s  cpu 0/3 sparring 2/2 student 2/4 teacher 1/1
+19:01:59 it   4  steps  16692  won  3/10  return/round -1.47  kl 0.0005  43s  cpu 0/4 sparring 2/2 student 1/3 teacher 0/1
+19:02:53 it   5  steps  24224  won  1/10  return/round -2.97  kl 0.0002  54s  cpu 1/5 student 0/2 teacher 0/3
+19:03:47 it   6  steps  20776  won  3/10  return/round -1.65  kl 0.0005  54s  cpu 0/1 sparring 2/2 student 0/4 teacher 1/3
+19:04:58 it   7  steps  20590  won  2/10  return/round -2.51  kl 0.0012  71s  cpu 1/5 sparring 1/1 student 0/3 teacher 0/1
+19:06:36 it   8  steps  23137  won  1/10  return/round -2.86  kl 0.0003  98s  cpu 0/2 sparring 0/1 student 0/1 teacher 1/6
+19:08:13 it   9  steps  20512  won  2/10  return/round -2.34  kl 0.0001  98s  cpu 0/3 student 1/4 teacher 1/3
+19:08:13 snapshot ppo1_it010.py
+19:09:16 it  10  steps  21058  won  2/10  return/round -2.59  kl 0.0001  62s  cpu 0/2 snap 2/5 student 0/3
+19:10:20 it  11  steps  22564  won  1/10  return/round -2.42  kl 0.0003  64s  cpu 0/1 snap 0/2 student 0/2 teacher 1/5
+19:11:08 it  12  steps  18437  won  2/10  return/round -1.96  kl -0.0001  48s  cpu 0/2 snap 1/2 sparring 1/1 student 0/1 teacher 0/4
+19:11:59 it  13  steps  21369  won  2/10  return/round -1.28  kl 0.0002  51s  cpu 1/2 snap 0/3 sparring 1/1 teacher 0/4
+19:12:18 start ppo2 from rig\models\w_dg2_64.py
+19:13:22 it   0  steps  28615  won  7/12  return/round +0.82  kl 0.0000  63s  cpu 2/3 sparring 2/2 student 0/3 teacher 3/4
+19:14:17 it   1  steps  24324  won  4/12  return/round -1.31  kl 0.0000  55s  cpu 0/4 sparring 2/2 student 0/1 teacher 2/5
+19:15:19 it   2  steps  22087  won  4/12  return/round -0.56  kl 0.0014  62s  cpu 1/5 sparring 3/3 student 0/3 teacher 0/1
+19:16:20 it   3  steps  22971  won  2/12  return/round -2.07  kl 0.0006  61s  cpu 0/5 sparring 2/2 student 0/4 teacher 0/1
+19:17:28 it   4  steps  29323  won  3/12  return/round -2.02  kl 0.0003  68s  cpu 2/6 student 1/3 teacher 0/3
+19:18:35 it   5  steps  25345  won  5/12  return/round -0.35  kl 0.0012  66s  cpu 0/2 sparring 2/2 student 2/5 teacher 1/3
+19:19:50 it   6  steps  28277  won  3/12  return/round -1.18  kl 0.0004  76s  cpu 0/5 sparring 1/1 student 1/3 teacher 1/3
+19:21:04 it   7  steps  26775  won  2/12  return/round -2.12  kl 0.0005  74s  cpu 0/4 sparring 0/1 student 0/2 teacher 2/5
+19:22:27 it   8  steps  30806  won  6/12  return/round -0.59  kl 0.0004  83s  cpu 1/2 student 4/6 teacher 1/4
+19:23:43 it   9  steps  27957  won  7/12  return/round +0.38  kl 0.0007  76s  cpu 0/2 student 3/4 teacher 4/6
+19:23:43 snapshot ppo2_it010.py
+19:25:11 it  10  steps  27667  won  3/12  return/round -1.69  kl 0.0007  87s  cpu 0/3 snap 0/3 sparring 0/1 student 0/1 teacher 3/4
+19:26:40 it  11  steps  28415  won  5/12  return/round -0.21  kl 0.0003  89s  cpu 0/2 snap 1/4 sparring 1/1 teacher 3/5
+19:27:52 it  12  steps  26651  won  5/12  return/round +0.10  kl 0.0005  72s  cpu 0/3 snap 1/4 sparring 2/2 teacher 2/3
+19:29:14 it  13  steps  28096  won  6/12  return/round +0.15  kl 0.0005  82s  cpu 0/1 snap 1/2 sparring 2/2 student 2/2 teacher 1/5
+19:30:38 it  14  steps  24794  won  4/12  return/round -0.94  kl 0.0007  84s  cpu 0/4 snap 2/2 sparring 1/1 teacher 1/5
+19:32:22 it  15  steps  26193  won  8/12  return/round +2.04  kl 0.0004  104s  cpu 1/2 snap 2/4 sparring 3/3 student 0/1 teacher 2/2
+19:34:25 it  16  steps  23948  won  7/12  return/round +0.91  kl 0.0006  123s  cpu 1/5 snap 1/1 sparring 1/1 student 1/1 teacher 3/4
+19:36:33 it  17  steps  28457  won  4/12  return/round -0.82  kl 0.0007  128s  cpu 0/3 snap 2/5 sparring 1/1 student 1/1 teacher 0/2
+19:38:16 it  18  steps  25979  won  7/12  return/round +0.81  kl 0.0000  103s  cpu 0/2 snap 2/3 sparring 3/3 student 2/2 teacher 0/2
+19:39:49 it  19  steps  29268  won  7/12  return/round +0.42  kl 0.0011  93s  cpu 3/4 snap 3/5 teacher 1/3
+19:39:49 snapshot ppo2_it020.py
+19:41:12 it  20  steps  25337  won  5/12  return/round +0.07  kl 0.0001  83s  cpu 0/4 snap 1/3 sparring 2/2 student 1/2 teacher 1/1
+19:42:41 it  21  steps  27653  won  9/12  return/round +1.95  kl 0.0002  88s  cpu 0/1 snap 2/3 sparring 2/2 student 1/1 teacher 4/5
+19:44:28 it  22  steps  25072  won  6/12  return/round +0.08  kl 0.0010  108s  cpu 0/2 snap 2/5 sparring 2/2 teacher 2/3
+19:46:08 it  23  steps  27256  won  5/12  return/round -0.05  kl 0.0007  100s  cpu 0/1 snap 4/6 sparring 1/2 teacher 0/3
+19:48:04 it  24  steps  28979  won  3/12  return/round -1.45  kl 0.0003  115s  cpu 0/3 snap 0/3 sparring 1/1 student 0/1 teacher 2/4
+19:49:42 it  25  steps  27960  won  5/12  return/round +0.03  kl 0.0004  98s  cpu 1/3 snap 1/3 sparring 1/1 teacher 2/5
+19:51:07 it  26  steps  26203  won  5/12  return/round +1.05  kl 0.0007  85s  snap 1/4 sparring 3/4 student 0/1 teacher 1/3
+19:52:15 it  27  steps  25657  won  5/12  return/round +0.98  kl 0.0005  68s  cpu 0/3 snap 0/1 sparring 3/3 student 0/1 teacher 2/4
+19:53:55 it  28  steps  27178  won  3/12  return/round -1.46  kl 0.0003  100s  cpu 0/4 snap 1/5 sparring 1/1 student 0/1 teacher 1/1
+19:55:28 it  29  steps  28422  won  7/12  return/round +1.97  kl 0.0001  93s  cpu 0/2 snap 3/5 sparring 2/2 student 1/1 teacher 1/2
+19:55:28 snapshot ppo2_it030.py
+19:56:59 it  30  steps  24991  won  8/12  return/round +1.69  kl 0.0007  91s  cpu 0/3 snap 4/4 sparring 2/2 student 0/1 teacher 2/2
+19:58:24 it  31  steps  28580  won  7/12  return/round +0.03  kl 0.0002  85s  cpu 2/4 snap 1/2 student 2/2 teacher 2/4
+19:59:42 it  32  steps  24660  won  6/12  return/round +0.86  kl 0.0020  78s  cpu 1/3 snap 1/2 sparring 3/3 student 0/1 teacher 1/3
+20:01:11 it  33  steps  31115  won  4/12  return/round -0.17  kl 0.0003  89s  cpu 0/3 snap 2/4 student 0/1 teacher 2/4
+20:02:27 it  34  steps  28858  won  4/12  return/round -1.84  kl 0.0003  76s  cpu 0/3 snap 1/4 student 2/3 teacher 1/2
+20:03:45 it  35  steps  26693  won  8/12  return/round +1.06  kl 0.0005  78s  cpu 2/2 snap 0/2 sparring 1/1 student 1/2 teacher 4/5
+20:05:03 it  36  steps  26250  won  6/12  return/round +1.06  kl 0.0009  78s  snap 1/2 sparring 4/4 student 0/3 teacher 1/3
+20:06:09 it  37  steps  24478  won  9/12  return/round +2.46  kl 0.0010  66s  cpu 1/3 sparring 4/4 student 2/2 teacher 2/3
+20:07:22 it  38  steps  31126  won  8/12  return/round +1.08  kl 0.0002  73s  cpu 1/3 snap 3/4 sparring 1/1 student 1/1 teacher 2/3
+20:08:17 it  39  steps  28517  won  3/12  return/round -1.14  kl 0.0005  55s  cpu 0/5 snap 1/2 sparring 1/1 student 0/1 teacher 1/3
+20:08:17 snapshot ppo2_it040.py
+20:09:09 it  40  steps  24982  won  7/12  return/round +1.06  kl 0.0005  53s  cpu 0/2 snap 3/4 sparring 2/2 student 1/2 teacher 1/2
+20:10:00 it  41  steps  22953  won  7/12  return/round +1.42  kl 0.0005  50s  cpu 1/4 snap 2/2 sparring 3/4 student 0/1 teacher 1/1
+20:11:01 it  42  steps  23788  won  5/12  return/round -1.02  kl 0.0004  61s  cpu 1/4 snap 2/5 student 1/2 teacher 1/1
+20:12:12 it  43  steps  28315  won  5/12  return/round -0.08  kl 0.0002  71s  cpu 0/1 snap 2/5 sparring 1/2 teacher 2/4
+20:13:15 it  44  steps  28200  won  5/12  return/round +0.40  kl 0.0004  63s  cpu 1/3 snap 1/4 sparring 1/1 student 1/1 teacher 1/3
+20:14:25 it  45  steps  26058  won  5/12  return/round -0.14  kl 0.0009  69s  cpu 1/6 snap 1/1 sparring 1/1 student 1/2 teacher 1/2
+20:15:21 it  46  steps  26604  won  7/12  return/round +1.40  kl 0.0005  56s  cpu 2/5 snap 1/2 sparring 1/1 student 0/1 teacher 3/3
+20:16:27 it  47  steps  26626  won  6/12  return/round +0.92  kl 0.0004  67s  snap 0/3 sparring 4/4 teacher 2/5
+20:17:31 it  48  steps  29235  won  6/12  return/round -0.03  kl 0.0005  64s  cpu 0/2 snap 2/4 sparring 1/1 student 1/2 teacher 2/3
+20:18:41 it  49  steps  27110  won  6/12  return/round +0.48  kl 0.0004  70s  cpu 0/1 snap 0/2 sparring 2/2 student 2/3 teacher 2/4
+20:18:41 snapshot ppo2_it050.py
+20:19:39 it  50  steps  25306  won  5/12  return/round -0.12  kl 0.0003  58s  cpu 0/3 snap 0/1 sparring 2/3 teacher 3/5
+20:20:29 it  51  steps  25759  won  6/12  return/round +0.16  kl 0.0002  49s  cpu 0/1 snap 2/4 sparring 3/4 teacher 1/3
+20:21:15 it  52  steps  24009  won  6/12  return/round +0.05  kl 0.0002  46s  cpu 0/2 snap 0/3 sparring 2/2 student 2/2 teacher 2/3
+20:22:07 it  53  steps  25667  won  5/12  return/round -0.18  kl 0.0004  52s  cpu 1/3 snap 2/3 sparring 1/1 teacher 1/5
+20:23:00 it  54  steps  25316  won  7/12  return/round +0.34  kl 0.0004  53s  cpu 1/4 sparring 2/2 student 3/4 teacher 1/2
+20:24:03 it  55  steps  29480  won  5/12  return/round -0.69  kl 0.0004  62s  cpu 0/2 snap 2/5 sparring 2/2 student 1/2 teacher 0/1
+20:25:13 it  56  steps  28738  won  6/12  return/round -0.18  kl 0.0010  71s  snap 1/4 sparring 2/3 student 1/2 teacher 2/3
+20:26:26 it  57  steps  27121  won  6/12  return/round -0.54  kl 0.0003  73s  cpu 0/3 snap 1/3 sparring 1/1 teacher 4/5
+20:27:27 it  58  steps  23635  won  6/12  return/round +0.93  kl 0.0005  61s  cpu 2/6 snap 0/2 sparring 3/3 teacher 1/1
+20:28:42 it  59  steps  29265  won  4/12  return/round -1.43  kl 0.0002  75s  cpu 0/1 snap 2/6 teacher 2/5
+20:28:42 snapshot ppo2_it060.py
+20:30:17 it  60  steps  23109  won  7/12  return/round +1.14  kl 0.0001  95s  cpu 0/3 snap 1/3 sparring 3/3 student 1/1 teacher 2/2
+20:31:59 it  61  steps  30757  won  5/12  return/round -1.21  kl 0.0005  102s  cpu 0/3 snap 1/2 sparring 1/1 teacher 3/6
+20:33:41 it  62  steps  28156  won  3/12  return/round -1.51  kl 0.0003  102s  cpu 0/2 snap 1/7 teacher 2/3
+20:35:14 it  63  steps  24671  won  8/12  return/round +2.87  kl 0.0004  92s  cpu 0/1 snap 0/2 sparring 3/3 student 0/1 teacher 5/5
+20:36:51 it  64  steps  26591  won  5/12  return/round -0.82  kl 0.0005  97s  cpu 1/4 snap 2/5 sparring 2/2 student 0/1
+20:38:04 it  65  steps  25920  won  5/12  return/round -0.02  kl 0.0007  73s  cpu 0/3 snap 1/1 sparring 3/3 student 0/2 teacher 1/3
+20:39:12 it  66  steps  25972  won  5/12  return/round -0.31  kl 0.0003  68s  cpu 0/3 snap 1/4 sparring 1/1 student 1/1 teacher 2/3
+20:40:08 it  67  steps  24573  won  6/12  return/round +0.56  kl 0.0002  56s  cpu 0/2 snap 1/2 sparring 1/1 student 0/1 teacher 4/6
+20:40:58 it  68  steps  24583  won  4/12  return/round -0.84  kl 0.0005  50s  cpu 0/2 snap 2/4 sparring 2/2 teacher 0/4
+20:41:52 it  69  steps  24573  won  2/12  return/round -2.34  kl 0.0002  54s  cpu 0/4 snap 1/3 sparring 1/1 student 0/2 teacher 0/2
+20:41:52 snapshot ppo2_it070.py
+20:42:42 it  70  steps  29178  won  4/12  return/round -1.52  kl 0.0008  50s  cpu 1/5 snap 2/5 sparring 0/1 teacher 1/1
+20:43:27 it  71  steps  25493  won  6/12  return/round -0.17  kl 0.0003  45s  cpu 0/2 snap 4/5 sparring 0/1 teacher 2/4
+20:44:13 it  72  steps  28394  won  4/12  return/round -0.36  kl 0.0001  46s  cpu 0/3 snap 1/4 sparring 1/2 teacher 2/3
+20:45:03 it  73  steps  29463  won  9/12  return/round +2.25  kl 0.0000  50s  cpu 1/2 snap 2/4 sparring 2/2 teacher 4/4
+20:45:50 it  74  steps  26722  won  4/12  return/round -0.81  kl 0.0005  47s  cpu 1/3 snap 0/3 sparring 1/1 student 0/1 teacher 2/4
+20:46:47 it  75  steps  30081  won  7/12  return/round +1.10  kl 0.0003  57s  snap 1/3 sparring 1/1 student 0/2 teacher 5/6
+20:47:44 it  76  steps  32379  won  4/12  return/round -1.39  kl 0.0003  57s  cpu 1/3 snap 2/6 student 1/1 teacher 0/2
+20:48:41 it  77  steps  30109  won  5/12  return/round -0.60  kl 0.0006  57s  cpu 0/2 snap 2/3 sparring 1/1 student 1/2 teacher 1/4
+20:49:32 it  78  steps  25642  won  7/12  return/round +0.77  kl 0.0003  50s  cpu 0/1 snap 1/3 sparring 1/1 student 2/3 teacher 3/4
+20:50:22 it  79  steps  27787  won  6/12  return/round +0.27  kl 0.0004  51s  cpu 0/1 snap 1/4 sparring 2/2 student 1/1 teacher 2/4
+20:50:23 snapshot ppo2_it080.py
+20:51:12 it  80  steps  28870  won  6/12  return/round +0.16  kl 0.0005  50s  cpu 1/2 snap 1/3 student 0/1 teacher 4/6
+20:52:00 it  81  steps  30017  won  5/12  return/round -0.30  kl 0.0005  48s  cpu 1/4 snap 2/4 student 1/1 teacher 1/3
+20:52:50 it  82  steps  30497  won  8/12  return/round +1.71  kl 0.0004  50s  cpu 1/2 snap 3/6 sparring 2/2 teacher 2/2
+20:53:42 it  83  steps  28165  won 10/12  return/round +2.99  kl 0.0002  52s  snap 2/3 sparring 3/3 student 1/1 teacher 4/5
+20:54:32 it  84  steps  28209  won  6/12  return/round +0.22  kl 0.0002  51s  cpu 0/3 snap 2/5 sparring 1/1 student 2/2 teacher 1/1
+20:55:28 it  85  steps  29461  won  6/12  return/round -0.22  kl 0.0004  56s  snap 2/2 sparring 1/1 student 0/2 teacher 3/7
+20:56:24 it  86  steps  31089  won  8/12  return/round +1.31  kl 0.0003  56s  snap 3/5 student 1/1 teacher 4/6
+20:57:05 it  87  steps  22508  won  4/12  return/round -0.84  kl 0.0000  42s  cpu 0/3 snap 0/3 sparring 2/2 student 0/1 teacher 2/3
+20:57:56 it  88  steps  29268  won  4/12  return/round -1.06  kl 0.0006  51s  cpu 1/2 snap 1/4 sparring 1/1 student 0/1 teacher 1/4
+20:58:48 it  89  steps  29087  won  5/12  return/round +0.18  kl 0.0003  52s  cpu 1/3 snap 1/3 sparring 2/2 student 0/1 teacher 1/3
+20:58:48 snapshot ppo2_it090.py
+20:59:44 it  90  steps  30540  won  7/12  return/round +0.52  kl 0.0003  56s  cpu 1/1 snap 1/4 teacher 5/7
+21:00:42 it  91  steps  28842  won  3/12  return/round -2.03  kl 0.0003  58s  cpu 0/3 snap 1/3 teacher 2/6
+21:01:46 it  92  steps  26191  won  4/12  return/round -0.79  kl 0.0004  64s  cpu 0/2 snap 0/4 sparring 3/3 student 0/1 teacher 1/2
+21:03:01 it  93  steps  31929  won  6/12  return/round +0.81  kl 0.0001  75s  snap 1/4 student 1/1 teacher 4/7
+21:04:02 it  94  steps  27335  won  7/12  return/round +1.67  kl 0.0004  61s  cpu 1/1 snap 1/2 sparring 2/2 student 1/3 teacher 2/4
+21:04:53 it  95  steps  23616  won  5/12  return/round -0.26  kl 0.0004  52s  cpu 1/4 snap 0/1 sparring 2/2 student 1/3 teacher 1/2
+21:06:22 it  96  steps  26110  won  4/12  return/round -0.89  kl 0.0002  89s  cpu 1/3 snap 0/4 sparring 1/1 student 0/1 teacher 2/3
+21:08:01 it  97  steps  23080  won  7/12  return/round +1.79  kl 0.0004  99s  cpu 0/2 snap 0/2 sparring 4/4 student 1/1 teacher 2/3
+21:09:47 it  98  steps  25054  won  7/12  return/round -0.27  kl 0.0004  106s  cpu 1/4 snap 2/2 sparring 2/2 student 1/2 teacher 1/2
+21:11:18 it  99  steps  27259  won  5/12  return/round -0.51  kl 0.0000  91s  cpu 2/6 sparring 2/2 student 0/1 teacher 1/3
+21:11:18 snapshot ppo2_it100.py
+21:12:54 it 100  steps  30838  won  3/12  return/round -1.58  kl 0.0004  96s  cpu 0/4 snap 1/5 sparring 1/1 student 0/1 teacher 1/1
+21:14:29 it 101  steps  28330  won  5/12  return/round +0.10  kl 0.0003  95s  cpu 0/2 snap 0/3 sparring 2/2 teacher 3/5
+21:16:10 it 102  steps  26554  won  6/12  return/round +0.16  kl 0.0005  101s  cpu 0/4 snap 1/2 sparring 2/2 teacher 3/4
+21:17:38 it 103  steps  24760  won  5/12  return/round +0.50  kl 0.0010  88s  cpu 0/3 snap 0/1 sparring 4/4 student 0/1 teacher 1/3
+11:57:29 resumed ppo2 at iteration 104
+11:57:40 worker failed: ['vs_ryu_ryu:teacher:1:1', 'vs_ryu_ryu:teacher:2:1'] :: 
+12:14:35 resumed ppo2 at iteration 104
+12:16:26 resumed ppo2 at iteration 104
+12:19:06 it 104  steps  28049  won  7/12  return/round +0.85  kl 0.0011  156s  cpu 2/2 snap 1/3 sparring 2/2 student 1/1 teacher 1/4
+12:21:27 it 105  steps  25965  won  5/12  return/round -0.72  kl 0.0017  141s  cpu 1/6 snap 2/4 sparring 2/2
+12:23:54 it 106  steps  23219  won  9/12  return/round +1.98  kl 0.0009  147s  cpu 3/5 snap 1/1 sparring 3/3 student 1/2 teacher 1/1
+12:26:28 it 107  steps  26536  won  4/12  return/round -0.36  kl 0.0017  154s  cpu 0/6 snap 2/4 sparring 1/1 teacher 1/1
+12:28:55 it 108  steps  27916  won  6/12  return/round -0.14  kl 0.0010  147s  cpu 2/3 snap 1/6 teacher 3/3
+12:30:59 worker failed: ['cpu4_c11:none:1:1', 'vs_ryu_ryu:snap=models/ppo2_it050.py:1:1'] :: \Users\adams\model-kombat\rig\rig.py", line 88, in __enter__
+    self.start()
+  File "C:\Users\adams\model-kombat\rig\rig.py", line 107, in start
+    raise RuntimeError('the emulator never connected (did the Lua bridge start?)')
+RuntimeError: the emulator never connected (did the Lua bridge start?)
+
+12:31:00 worker failed: ['vs_ryu_ryu:snap=models/ppo2_it050.py:2:1', 'vs_ryu_ryu:teacher:2:1'] :: \Users\adams\model-kombat\rig\rig.py", line 88, in __enter__
+    self.start()
+  File "C:\Users\adams\model-kombat\rig\rig.py", line 107, in start
+    raise RuntimeError('the emulator never connected (did the Lua bridge start?)')
+RuntimeError: the emulator never connected (did the Lua bridge start?)
+
+12:31:04 it 109  steps  18845  won  7/ 8  return/round +2.93  kl 0.0006  129s  cpu 2/3 snap 1/1 sparring 1/1 student 1/1 teacher 2/2
+12:31:04 snapshot ppo2_it110.py
+12:33:23 it 110  steps  23158  won  6/12  return/round +0.01  kl 0.0011  139s  cpu 2/6 snap 0/1 sparring 2/2 teacher 2/3
+12:35:46 it 111  steps  25839  won  9/12  return/round +2.39  kl 0.0012  143s  cpu 2/4 snap 5/6 teacher 2/2
+20:31:38 start expl from rig/models/w_dg2_64.py
+20:31:38 resumed ppo2 at iteration 112
+20:33:21 ppo2 it 112  steps  12333  won  4/ 6  return/round +0.90  kl 0.0018  102s  cpu 1/1 snap 0/2 student 1/1 teacher 2/2
+20:33:25 expl it   0  steps  14752  won  2/ 6  return/round -2.07  kl 0.0000  105s  snap 2/5 teacher 0/1
+20:34:33 ppo2 it 113  steps  12493  won  5/ 6  return/round +2.17  kl 0.0008  72s  cpu 1/1 snap 1/1 sparring 2/2 teacher 1/2
+20:34:49 expl it   1  steps  15414  won  4/ 6  return/round -0.06  kl 0.0000  85s  snap 2/3 teacher 2/3
+20:35:41 ppo2 it 114  steps  11087  won  3/ 6  return/round +1.02  kl 0.0011  68s  cpu 0/3 snap 1/1 sparring 2/2
+20:36:13 expl it   2  steps  16151  won  1/ 6  return/round -1.82  kl 0.0010  84s  snap 1/6
