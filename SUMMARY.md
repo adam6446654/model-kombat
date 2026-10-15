@@ -165,12 +165,36 @@ was rescued to the private branch before resuming; checkpoint 186 is packaged
 and saved before restarting the supervisor. This verifies current execution,
 not guaranteed unattended process survival.
 
+## Background persistence improvement — 2026-10-15 21:33 PKT
+
+The previous foreground supervisor stopped cleanly at checkpoint 206 and pushed
+its result (5998296dd299e646472065f80fbae72728b91928) before the launcher change.
+Added a detached current-host service with a 10-second heartbeat, boot/PID-start
+identity, exclusive lock, duplicate-job checks and bounded recovery after an
+external signal. Actual training errors require diagnosis rather than blind
+retries. Checkpoint preservation remains once per completed ten-iteration chunk.
+The evaluation schedule now persists across process restarts. Protected model
+logic and final supplied trainer are unchanged. Helpers and recovery instructions
+are archived under rig/models/cloud_runtime/ in the private artifacts.
+
+Verified a detached probe kept ticking after its launcher returned and after a
+SIGHUP signal. An isolated dummy workload recovered from SIGKILL exactly once
+and stopped normally. Live lock-owner and duplicate-job protection were tested.
+Process inspection needs the authorized runtime context; the restricted sandbox
+cannot inspect all existing process working directories, so startup fails closed
+when visibility is insufficient.
+
+This improves independence from the user's PC and execution connection. It does
+not extend the Codex host lifetime. Host/task shutdown still stops all local
+processes; restoring the latest pushed checkpoint is necessary on a new host.
+No guaranteed always-on external machine is available in this environment.
+
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
-Started: 2026-10-15T21:21:48.129565+05:00
-Updated: 2026-10-15T21:32:34.440570+05:00
-State: stopped by request
+Started: 2026-10-15T20:12:41.032389+05:00
+Updated: 2026-10-15T21:34:06.316062+05:00
+State: detached service prepared; guarded recovery verified
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
 Checkpoint: ppo2 iteration 206 (original handoff iteration 112)
@@ -196,7 +220,7 @@ remains active. A future task must restore the saved private branch checkpoint.
 <!-- cloud-package-state -->
 ## Latest packaged state
 
-Packaged: 2026-10-15T21:32:34.470680+05:00
+Packaged: 2026-10-15T21:34:06.342154+05:00
 Machine: Linux-6.18.44-x86_64-with-glibc2.41
 Available CPUs: 4
 ppo2 iteration: 206
