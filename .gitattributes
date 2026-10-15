@@ -5,3 +5,8 @@
 *.npz binary
 *.State binary
 *.state binary
+# Preserve original policy, checkpoints and historical log bytes from the handoff.
+bot.py -text
+mk/** -text
+rig/bridge.lua -text
+rig/models/** -text
