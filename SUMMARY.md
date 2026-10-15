@@ -203,12 +203,16 @@ Recovery events use a separate cloud_service_recoveries.jsonl audit file so they
 do not change the existing training-session schema or break result packaging.
 The final helper revision is applied at a clean chunk boundary before continuing.
 
+The detached production service completed the full 206 -> 216 chunk, saved it
+privately, and stopped cleanly for the final helper revision. Restarting the
+same checkpoint for scheduled evaluation and continued training; no reset.
+
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
-Started: 2026-10-15T21:34:08.561917+05:00
-Updated: 2026-10-15T21:39:44.670926+05:00
-State: stopped by request
+Started: 2026-10-15T20:12:41.032389+05:00
+Updated: 2026-10-15T21:40:02.826799+05:00
+State: full detached chunk verified; restarting service for scheduled work
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
 Checkpoint: ppo2 iteration 216 (original handoff iteration 112)
@@ -234,7 +238,7 @@ remains active. A future task must restore the saved private branch checkpoint.
 <!-- cloud-package-state -->
 ## Latest packaged state
 
-Packaged: 2026-10-15T21:39:44.698532+05:00
+Packaged: 2026-10-15T21:40:02.857042+05:00
 Machine: Linux-6.18.44-x86_64-with-glibc2.41
 Available CPUs: 4
 ppo2 iteration: 216

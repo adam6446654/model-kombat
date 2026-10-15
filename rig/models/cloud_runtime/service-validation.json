@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-10-15T21:36:54.051612+05:00",
+  "verified_at": "2026-10-15T21:40:02.804301+05:00",
   "service_pid": 4762,
   "process_start": "122495",
   "boot_id": "98c280f6-542c-437e-b0ea-5aacd1239a0b",
@@ -14,5 +14,8 @@
   "host_lifetime_guaranteed": false,
   "application_failure_did_not_restart": true,
   "dead_owner_lock_recovery_verified": true,
-  "separate_recovery_audit_log_verified": true
+  "separate_recovery_audit_log_verified": true,
+  "full_background_chunk_before": 206,
+  "full_background_chunk_after": 216,
+  "full_background_chunk_completed": true
 }
