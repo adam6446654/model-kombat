@@ -503,3 +503,18 @@ RuntimeError: the emulator never connected (did the Lua bridge start?)
 20:20:42 ppo2 it 353  steps   9555  won  1/ 4  return/round -1.76  kl 0.0011  37s  cpu 0/1 snap 0/2 sparring 1/1
 20:21:19 ppo2 it 354  steps   8865  won  0/ 4  return/round -2.28  kl 0.0010  37s  cpu 0/3 student 0/1
 20:21:58 ppo2 it 355  steps   9288  won  1/ 4  return/round -1.04  kl 0.0006  39s  cpu 0/1 snap 0/1 student 1/1 teacher 0/1
+
+[2026-10-16T01:22:00.083056+05:00] /workspace/model-kombat/.venv/bin/python /workspace/model-kombat/tools/ppo.py --tag ppo2 --temp 0.4 --eps 0.02 --lr 2e-4 --workers 2 --iters 10 --league-tags expl,expl2
+20:22:00 resumed ppo2 at iteration 356
+20:22:40 ppo2 it 356  steps   9440  won  2/ 4  return/round -0.72  kl 0.0012  40s  cpu 0/1 snap 0/1 student 1/1 teacher 1/1
+20:23:18 ppo2 it 357  steps   9650  won  1/ 4  return/round -0.75  kl 0.0009  37s  cpu 0/2 snap 0/1 teacher 1/1
+20:23:57 ppo2 it 358  steps  10222  won  2/ 4  return/round -0.77  kl 0.0005  39s  cpu 1/2 snap 0/1 teacher 1/1
+20:24:29 ppo2 it 359  steps  10019  won  1/ 4  return/round -0.29  kl 0.0005  33s  cpu 0/2 sparring 1/2
+20:24:29 snapshot ppo2_it360.py
+20:24:29 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c9:none 3%, cpu_c6:none 5%, cpu_c7:none 11%, cpu_c1:none 13%
+20:25:03 ppo2 it 360  steps   9723  won  2/ 4  return/round +0.52  kl 0.0004  33s  cpu 0/1 snap 1/1 sparring 1/2
+20:25:31 ppo2 it 361  steps   7627  won  0/ 4  return/round -3.85  kl 0.0001  28s  cpu 0/2 teacher 0/2
+20:26:02 ppo2 it 362  steps   8774  won  0/ 4  return/round -3.11  kl 0.0014  32s  cpu 0/3 teacher 0/1
+20:26:38 ppo2 it 363  steps   8855  won  1/ 4  return/round -1.26  kl 0.0003  36s  cpu 0/1 snap 0/2 sparring 1/1
+20:27:12 ppo2 it 364  steps   7925  won  1/ 4  return/round -2.19  kl 0.0012  34s  cpu 0/3 student 1/1
+20:27:55 ppo2 it 365  steps   8520  won  1/ 4  return/round -2.17  kl 0.0020  43s  cpu 0/1 snap 1/1 student 0/1 teacher 0/1
