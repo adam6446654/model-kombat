@@ -96,12 +96,12 @@ that branch; no public publication or model deployment is authorized.
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
-Started: 2026-10-15T20:12:41.032389+05:00
-Updated: 2026-10-15T20:27:35.889643+05:00
-State: continuing training; remote saves authorized
+Started: 2026-10-15T20:27:39.020159+05:00
+Updated: 2026-10-15T20:33:26.721430+05:00
+State: training chunk completed
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
-Checkpoint: ppo2 iteration 132 (original handoff iteration 112)
+Checkpoint: ppo2 iteration 142 (original handoff iteration 112)
 Private preservation branch: cloud/ppo2-20261015-2014
 Remote uploads enabled: True
 
