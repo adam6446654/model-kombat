@@ -33,6 +33,12 @@ and runs the existing safety/latency gates. It never starts a long training job.
 Linux needs to pass this test on the actual cloud VM; the original handoff was
 tested on Windows. Emulators use an off-screen Xvfb display when DISPLAY is unset.
 
+Linux preparation was verified on Ubuntu 24.04 / Python 3.12 on 2026-10-15:
+[successful readiness run](https://github.com/adam6446654/model-kombat/actions/runs/38756061616).
+The real-game round and all existing gates passed. Run the same bootstrap in the
+actual Codex cloud environment before publishing it; the GitHub check does not
+create a cloud environment or start training.
+
 ## Operate and preserve progress
 
 Use `.venv/bin/python tools/cloud_run.py --iters 10` first, confirm iteration
@@ -54,6 +60,9 @@ The final cutoff is **2026-10-17 09:00 PKT**. The wrapper refuses training past
 08:00 PKT on the 17th, reserving the last hour for final evaluation. An interrupted chunk
 normally resumes from the last fully saved iteration. If its NPZ is damaged,
 restore a cloud_backups/ checkpoint after inspecting the logs; never use --fresh.
+On a small VM, measure evaluation duration and start the final evaluation earlier
+if one hour is insufficient. The interim package also needs an evaluation window
+before 10:00 PKT on the 16th; resume training after packaging it.
 
 Cloud setup snapshots are templates for new tasks. Save changed model checkpoints,
 logs and reports on a private Git branch before ending the task; download the ZIP

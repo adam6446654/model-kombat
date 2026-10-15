@@ -34,6 +34,15 @@ during extraction so the existing rig path rig/BizHawk/EmuHawkMono.sh resolves.
 The Windows ZIP layout and all gameplay/agent code are unchanged. Local original
 gates passed (zero valid-state fallbacks, p99 0.847 ms); compliance scan: zero hits.
 
+Linux readiness subsequently PASSED on Ubuntu 24.04 / Python 3.12, GitHub Actions
+run https://github.com/adam6446654/model-kombat/actions/runs/38756061616.
+The real emulator round completed with zero fallbacks and the original suite
+reported ALL GATES PASSED. The checkpoint remains at iteration 112; readiness
+testing did not perform a training update. Bounded process cleanup, job locking,
+candidate selection, incomplete-report rejection and result-ZIP contents were
+also checked locally. All 141 replacement archive files are tracked; the original
+agent, weights, checkpoints, data, states and logs are preserved byte for byte.
+
 <!-- cloud-package-state -->
 ## Latest packaged state
 
