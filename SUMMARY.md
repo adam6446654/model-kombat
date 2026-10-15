@@ -169,8 +169,8 @@ not guaranteed unattended process survival.
 ## Cloud continuation supervisor
 
 Started: 2026-10-15T21:21:48.129565+05:00
-Updated: 2026-10-15T21:32:32.784148+05:00
-State: training chunk completed
+Updated: 2026-10-15T21:32:34.440570+05:00
+State: stopped by request
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
 Checkpoint: ppo2 iteration 206 (original handoff iteration 112)
@@ -196,18 +196,19 @@ remains active. A future task must restore the saved private branch checkpoint.
 <!-- cloud-package-state -->
 ## Latest packaged state
 
-Packaged: 2026-10-15T21:21:46.121881+05:00
+Packaged: 2026-10-15T21:32:34.470680+05:00
 Machine: Linux-6.18.44-x86_64-with-glibc2.41
 Available CPUs: 4
-ppo2 iteration: 186
+ppo2 iteration: 206
 
 Session start/stop times and interruptions: rig/models/cloud_sessions.jsonl
 
-Cloud PPO time: 34.3 seconds/iteration across 74 updates; latest ten: 32.5 seconds/iteration.
+Cloud PPO time: 33.8 seconds/iteration across 94 updates; latest ten: 31.7 seconds/iteration.
 
 Latest hardest-opponent observations:
 
-16:02:47 ppo2 hardest opponents: snap=models/ppo2_it140.py 26%, cpu_c11:none 32%, vs_ryu_ryu:student 32%, cpu_c8:none 32%, snap=models/ppo2_it150.py 40%
 16:09:35 ppo2 hardest opponents: cpu_c11:none 20%, cpu_c8:none 20%, snap=models/ppo2_it140.py 23%, cpu_c9:none 26%, cpu_c1:none 32%
+16:23:54 ppo2 hardest opponents: cpu_c11:none 16%, cpu_c9:none 19%, snap=models/ppo2_it140.py 19%, cpu_c8:none 20%, vs_ryu_ryu:student 23%
+16:29:23 ppo2 hardest opponents: cpu_c9:none 8%, vs_ryu_ryu:student 12%, cpu_c11:none 13%, snap=models/ppo2_it140.py 19%, cpu_c1:none 26%
 
 No new evaluation report; no top-three ranking claimed.
