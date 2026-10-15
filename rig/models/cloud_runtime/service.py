@@ -111,7 +111,7 @@ def recover_lock():
             raise RuntimeError('Lock owner is live or unknown; manual inspection required')
         from cloud_check import verify
         verify()
-        with (ROOT / 'rig/models/cloud_sessions.jsonl').open('a') as handle:
+        with (ROOT / 'rig/models/cloud_service_recoveries.jsonl').open('a') as handle:
             handle.write(json.dumps(dict(status='service_recovered_stale_lock',
                                         previous_lock=old, observed=now().isoformat())) + '\n')
         lock.unlink()

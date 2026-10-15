@@ -189,15 +189,29 @@ not extend the Codex host lifetime. Host/task shutdown still stops all local
 processes; restoring the latest pushed checkpoint is necessary on a new host.
 No guaranteed always-on external machine is available in this environment.
 
+Production verification: detached service PID 4762 was adopted by PID 1, its
+stdin is /dev/null and stdout/stderr are the service log. The launcher completed
+with exit 0; subsequent real-game training advanced 206 -> 208 and beyond.
+Service heartbeat and process identities were checked in a separate command.
+The existing environment start_skill draft now contains restoration, safe-start,
+visibility and readiness checks; saving is confirmed but publication is pending.
+Do not publish while training runs: live processes do not survive publication.
+
+Final service checks also confirmed application errors stop without retry, and
+a dead known lock owner can be recovered only after checkpoint validation.
+Recovery events use a separate cloud_service_recoveries.jsonl audit file so they
+do not change the existing training-session schema or break result packaging.
+The final helper revision is applied at a clean chunk boundary before continuing.
+
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
-Started: 2026-10-15T20:12:41.032389+05:00
-Updated: 2026-10-15T21:34:06.316062+05:00
-State: detached service prepared; guarded recovery verified
+Started: 2026-10-15T21:34:08.561917+05:00
+Updated: 2026-10-15T21:39:42.608412+05:00
+State: training chunk completed
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
-Checkpoint: ppo2 iteration 206 (original handoff iteration 112)
+Checkpoint: ppo2 iteration 216 (original handoff iteration 112)
 Private preservation branch: cloud/ppo2-20261015-2014
 Remote uploads enabled: True
 
