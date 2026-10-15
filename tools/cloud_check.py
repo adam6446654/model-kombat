@@ -37,6 +37,13 @@ def verify():
             raise RuntimeError('Checkpoint contains nonfinite values')
     print('Protected files verified:', len(protected), '| ppo2 iteration:', iteration(),
           '| available CPUs:', cpu_count(), flush=True)
+    stats_path = MODELS / 'ppo2_opponents.json'
+    if stats_path.exists():
+        stats = json.loads(stats_path.read_text())
+        if not isinstance(stats, dict) or any(not isinstance(k, str) or not isinstance(v, (int, float))
+                                            or not np.isfinite(v) or not 0 <= v <= 1 for k, v in stats.items()):
+            raise RuntimeError('Opponent table contains invalid win-rate estimates.')
+        print('Prioritised opponent table verified:', len(stats), 'entries.', flush=True)
 
 
 def main():

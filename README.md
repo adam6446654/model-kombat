@@ -1,5 +1,3 @@
-> **Cloud continuation:** start with [CLOUD.md](CLOUD.md) and [CLOUD_TASK.md](CLOUD_TASK.md). The archive below contains older design notes; the current submission is the trained neural policy described in STATE.md.
-
 # Model Kombat agent
 
 Street Fighter II agent for NaSCon'26 Model Kombat. Built against the NaSCon'18

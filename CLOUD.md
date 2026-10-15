@@ -1,9 +1,18 @@
 # Start in Codex cloud
 
-This private repository includes the full 141-file training handoff: source,
-32 save states, 15 demonstration datasets, all supplied models and logs, and the
-ppo2 checkpoint at iteration 112. No ROM or emulator binary is committed.
-Original archive hashes are in docs/handoff-manifest.json; the original compute
+Updated to the user's 20:52 handoff (143 supplied files). Its checkpoint is
+iteration 117, preserved separately under rig/models/handoff_2052/; compatible
+cloud progress reached iteration 162 before integration and remains active.
+The current handoff is docs/HANDOFF_PROMPT.md. Main training now uses the expl
+league when snapshots exist. On this four-core machine use two main workers;
+exploiter requires 12+ cores and hedge requires 32+. The cloud report wrapper adds
+the prior best two candidates and newest exploiter, and accepts --cpu-rounds 3
+--timeout-minutes 240 for interim/final reports. Earlier setup notes follow.
+
+This private repository retains all original models, logs, 32 save states and
+15 demonstration datasets, updated with the final 143-file training handoff.
+No ROM or emulator binary is committed. Final archive hashes and intentional
+cloud-file overrides are in docs/handoff-manifest.json; current compute
 instructions are in docs/HANDOFF_PROMPT.md. The current project is a trained
 50-feature, 16-action neural policy; README.md includes older historical designs.
 

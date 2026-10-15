@@ -93,15 +93,68 @@ run. The initial iteration-122 preservation commit (3f4c3c3) was pushed to the
 private cloud/ppo2-20261015-2014 branch. Subsequent remote saves are restricted to
 that branch; no public publication or model deployment is authorized.
 
+## Replacement 20:52 handoff integration
+
+The user supplied model-kombat-handoff-20261015_2052.zip and its matching
+HANDOFF_PROMPT.md. Archive SHA-256:
+`29d10280e417868ad1907c7a2ec7f7ba9c0625ce9d279254f39896369c8f6478`.
+All 143 archive files passed the ZIP integrity check. The standalone prompt
+matches HANDOFF.md in the archive after line-ending normalization. The previous
+prompt and manifest are retained under docs/handoff-history/.
+
+Training paused cleanly at iteration 162 and was pushed before integration.
+The incoming checkpoint is iteration 117 with the same keys and shapes, finite
+parameters, and unchanged agent, features, actions, bridge, states and data.
+The active cloud checkpoint and append-only cloud logs were retained; the incoming
+checkpoint and its two logs are preserved under rig/models/handoff_2052/.
+
+Imported the supplied tools/ppo.py (tag-specific worker files, numeric snapshot
+ordering and exploiter leagues), rig/rig.py (independent per-process settings),
+rig/report.py (--cpu-rounds), emulator configuration and project notes exactly.
+Retained the existing tools/setup_rig.py Linux archive-flattening and failing-smoke
+repairs: the incoming version predates those validated fixes. The current archive
+manifest records this override and the retained cloud model/log files.
+
+Updated only the cloud orchestration wrappers to pass --league-tags expl,expl2, include
+the prior report's best two models and newest exploiter, accept --cpu-rounds and a
+configurable evaluation timeout, reject incomplete nonzero round tables, and
+record average iteration time and observed league/hardest-CPU tradeoffs.
+Periodic evaluation uses two CPU rounds per character; interim/final use three.
+The supervisor reserves a larger initial delivery window, then adjusts from
+measured evaluation duration. Existing final/interim deadlines remain in force.
+
+Four allocated CPUs support two main workers. Exploiter (12+ cores) and hedge
+(32+ cores) runs are skipped. No agent, feature, action, bridge, state, demonstration
+or deployed-weight edits were made. No champion watcher or deployment was started.
+
+The supplied emulator configuration completed a real-game round with zero
+fallbacks (183 emulated fps); all existing safety/latency gates passed again.
+The 20:37 report check was intentionally cancelled when the final handoff arrived;
+its incomplete output is not an evaluation result. Final-version validation completed: real-game round with zero fallbacks and
+16 safety gates passed; p99 latency 0.535 ms over 75,770 gate decisions.
+
+The 20:52 archive is the sole active specification. Its prioritised-opponent
+trainer and initial ppo2_opponents.json were imported exactly; the initial table
+is also archived under handoff_2052/. The first exploiter requires 12+ cores,
+the second 16+, and hedge 32+; all are skipped on this four-core VM.
+
+Final 20:52 trainer verification: ppo2 advanced 162 -> 172 in ten updates,
+84,623 decision samples and 40 real-game rounds, with no worker failures.
+Mean iteration time was 33.3 seconds. Snapshot ppo2_it170.py and a new
+hardest-opponents line were written; opponent statistics changed and stayed
+finite/bounded. Checkpoint and initial-opponent-table backups were verified.
+No candidate ranking is claimed: the superseded report test was cancelled by
+the final-file replacement; the full final-version report remains scheduled.
+
 <!-- cloud-supervisor -->
 ## Cloud continuation supervisor
 
-Started: 2026-10-15T20:27:39.020159+05:00
-Updated: 2026-10-15T20:44:59.741329+05:00
-State: stopped by request
+Started: 2026-10-15T20:12:41.032389+05:00
+Updated: 2026-10-15T21:05:28.298638+05:00
+State: final 20:52 handoff validated; continuing training
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
-Checkpoint: ppo2 iteration 162 (original handoff iteration 112)
+Checkpoint: ppo2 iteration 172 (original handoff iteration 112)
 Private preservation branch: cloud/ppo2-20261015-2014
 Remote uploads enabled: True
 
@@ -109,10 +162,12 @@ The first run resumed without --fresh. Subsequent runs use the existing
 tools/cloud_run.py in 10-iteration chunks, committing each completed chunk
 locally. Remote pushes occur only when separately authorized and enabled.
 Evaluate while PPO is stopped after 100 iterations or about three hours;
-reserve up to 2 hours 15 minutes initially for evaluation and packaging before
+Use three CPU rounds for interim/final reports and two for periodic reports.
+Reserve up to 4 hours 15 minutes initially for evaluation and packaging before
 the interim and final deadlines, adjusting from observed evaluation duration.
 Training never continues beyond 2026-10-17 08:00 PKT. Final cutoff is 09:00 PKT.
-No secondary run, champion watcher, policy deployment or training-code changes.
+No secondary run, champion watcher or policy deployment. The final 20:52 supplied
+trainer/settings/report updates are integrated; active cloud progress is retained.
 
 Per-chunk times, backups and outcomes: rig/models/cloud_sessions.jsonl.
 Evaluation outputs and timestamped reports are retained under rig/models/.
@@ -122,11 +177,17 @@ remains active. A future task must restore the saved private branch checkpoint.
 <!-- cloud-package-state -->
 ## Latest packaged state
 
-Packaged: 2026-10-15T20:44:59.770077+05:00
+Packaged: 2026-10-15T21:05:28.327414+05:00
 Machine: Linux-6.18.44-x86_64-with-glibc2.41
 Available CPUs: 4
-ppo2 iteration: 162
+ppo2 iteration: 172
 
 Session start/stop times and interruptions: rig/models/cloud_sessions.jsonl
+
+Cloud PPO time: 34.7 seconds/iteration across 60 updates; latest ten: 33.3 seconds/iteration.
+
+Latest hardest-opponent observations:
+
+16:02:47 ppo2 hardest opponents: snap=models/ppo2_it140.py 26%, cpu_c11:none 32%, vs_ryu_ryu:student 32%, cpu_c8:none 32%, snap=models/ppo2_it150.py 40%
 
 No new evaluation report; no top-three ranking claimed.

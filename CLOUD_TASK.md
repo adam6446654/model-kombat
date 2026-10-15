@@ -1,5 +1,13 @@
 # Prompt for the cloud training chat
 
+Use the updated 20:52 handoff in docs/HANDOFF_PROMPT.md. Preserve the active cloud
+checkpoint (iteration 162 at integration); the incoming iteration-117 checkpoint
+is archived under rig/models/handoff_2052/. The main wrapper passes --league-tags
+expl,expl2. With four allocated cores use two main workers and skip exploiter/hedge runs.
+Include the prior report's best two models and any newest exploiter in evaluation.
+Interim/final evaluations require --cpu-rounds 3 --timeout-minutes 240; periodic
+evaluations default to two CPU rounds. Reserve evaluation time before deadlines.
+
 Continue the Model Kombat compute handoff in this private repository. Read AGENTS.md
 and CLOUD.md; treat docs/HANDOFF_PROMPT.md as the original task specification, with
 the private GitHub storage authorization documented in AGENTS.md. Use the current

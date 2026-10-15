@@ -1,8 +1,10 @@
 # Model Kombat cloud continuation
 
-Read CLOUD.md and CLOUD_TASK.md first. This private repository is prepared from
-the user's replacement 2026-10-15 19:48 handoff archive, with PPO ppo2 at iteration 112.
-The checkpoint itself is authoritative. STATE.md and README.md contain older notes.
+Read CLOUD.md and CLOUD_TASK.md first. The user's 2026-10-15 20:52 handoff updates
+the original 19:48 archive. Its iteration-117 checkpoint and logs are preserved
+under rig/models/handoff_2052/. Compatible cloud training had reached iteration
+162 at integration and is retained in the active ppo2 checkpoint; never roll it
+back merely to match an archive timestamp. The checkpoint itself is authoritative.
 
 During environment setup, install dependencies and validate only. Start training
 when the user requests continuation. Do not launch a champion watcher: model
@@ -29,18 +31,29 @@ selection and deployment remain with the original local project owner.
 ## Commands and evidence
 
 Linux setup: `bash .codex/setup.sh`.
+On the current Debian image sudo is unavailable: use the saved complete Install
+script (also /workspace/.model-kombat-env/install.sh), then source
+/workspace/.model-kombat-env/activate.sh in each shell and prefix emulator
+workflows with run-headless. The helpers preserve verification and live outside
+the checkout. See SUMMARY.md for the environment repair record.
 Use `.venv/bin/python` explicitly (activation does not persist across tool calls).
 Check files: `.venv/bin/python tools/cloud_check.py`.
 Real game and gates: `.venv/bin/python tools/cloud_check.py --smoke --gates`.
 Required evidence: completed real-game round, zero fallbacks, ALL GATES PASSED.
 Then use `.venv/bin/python tools/cloud_run.py --iters 10` for a bounded resume.
 Workers default to half available CPU cores, at least one; never assume six workers.
+The final handoff enables --league-tags expl,expl2 in the main wrapper. Skip the
+first exploiter below 12 allocated cores, second below 16, and hedge below 32;
+this VM has four cores. Preserve ppo2_opponents.json and its per-chunk backups.
 Never use `--fresh` for ppo2. The --iters count is additional iterations.
 
 Evaluate about every three hours or 100 iterations, with PPO stopped:
 `.venv/bin/python tools/cloud_results.py --evaluate`.
+For interim and final reports add --cpu-rounds 3 --timeout-minutes 240; periodic
+reports default to two CPU rounds and a three-hour evaluation time limit.
 It evaluates the fixed baselines and latest snapshots, preserves timestamped
 reports, updates SUMMARY.md and creates the requested results ZIP in outputs/.
+It also retains the prior report's best two models and the latest exploiter if present.
 Use `--par 1` on a two-core VM, and `--par 2` on a four-core VM.
 Do not report emulator failures or 0/0 tables as valid evaluation results.
 Re-run packaging after adding any manual fixes or final analysis to SUMMARY.md.

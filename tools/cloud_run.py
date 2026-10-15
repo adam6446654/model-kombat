@@ -13,6 +13,7 @@ def main():
     parser.add_argument('--iters', type=int, default=10, help='Additional iterations, never --fresh')
     parser.add_argument('--workers', type=int, default=max(1, cpu_count() // 2))
     parser.add_argument('--minutes', type=int, default=120, help='Maximum duration of this chunk')
+    parser.add_argument('--league-tags', default='expl,expl2', help='Additional snapshot leagues from the current handoff')
     args = parser.parse_args()
     if min(args.iters, args.workers, args.minutes) < 1 or args.workers > cpu_count():
         parser.error('Positive limits required; workers must not exceed available CPUs.')
@@ -29,10 +30,16 @@ def main():
         backup.parent.mkdir(exist_ok=True)
         shutil.copy2(MODELS / 'ppo2_state.npz', backup)
         result = {'started': started.isoformat(), 'iteration_before': before, 'workers': args.workers,
-                  'backup': backup.relative_to(ROOT).as_posix()}
+                  'backup': backup.relative_to(ROOT).as_posix(), 'league_tags': args.league_tags}
+        stats = MODELS / 'ppo2_opponents.json'
+        if stats.exists():
+            stats_backup = backup.with_name(backup.stem + '_opponents.json')
+            shutil.copy2(stats, stats_backup)
+            result['opponent_stats_backup'] = stats_backup.relative_to(ROOT).as_posix()
         try:
             run_logged([sys.executable, ROOT / 'tools/ppo.py', '--tag', 'ppo2', '--temp', '0.4',
-                        '--eps', '0.02', '--lr', '2e-4', '--workers', args.workers, '--iters', args.iters],
+                        '--eps', '0.02', '--lr', '2e-4', '--workers', args.workers, '--iters', args.iters,
+                        '--league-tags', args.league_tags],
                        MODELS / 'ppo2_stdout.txt', timeout)
             after = iteration()
             if after <= before:

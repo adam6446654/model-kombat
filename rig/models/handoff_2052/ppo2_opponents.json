@@ -1,0 +1,12 @@
+{
+"cpu4_c10:none": 0.6000000000000001,
+"cpu4_c4:none": 0.4,
+"cpu4_c6:none": 0.6000000000000001,
+"cpu_c10:none": 0.6000000000000001,
+"cpu_c11:none": 0.4,
+"vs_ryu_ryu:snap=models/ppo2_it090.py": 0.6000000000000001,
+"vs_ryu_ryu:snap=models/ppo2_it100.py": 0.6000000000000001,
+"vs_ryu_ryu:snap=models/ppo2_it110.py": 0.6000000000000001,
+"vs_ryu_ryu:student": 0.4,
+"vs_ryu_ryu:teacher": 0.7440000000000002
+}

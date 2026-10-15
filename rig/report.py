@@ -1,12 +1,12 @@
 """Final evaluation of candidate models on the real game, for choosing what to
 deploy. Writes rig/models/report.md and prints it.
 
-    python rig/report.py models/ppo2_it020.py models/ppo2_it150.py ... [--par 4] [--rounds 4]
+    python rig/report.py models/ppo2_it020.py models/ppo2_it150.py ... [--par 4] [--rounds 4] [--cpu-rounds 2]
 
 For every candidate (plus the scripted teacher as a fixed yardstick):
   - head-to-head league against every other candidate, both sides
-  - hardest-CPU gauntlet (12 characters x 2 rounds)
-  - default-CPU gauntlet (12 characters x 2 rounds)
+  - hardest-CPU gauntlet (12 characters x --cpu-rounds rounds)
+  - default-CPU gauntlet (12 characters x --cpu-rounds rounds)
 Score = 50% league + 25% hardest CPU + 25% default CPU (the tournament field is
 other trained bots, often but not only Ryu/Ken, so both matter).
 """
@@ -49,6 +49,7 @@ def run_parallel(cmds, par):
 def main():
     par = int(opt('--par', '4'))
     rounds = opt('--rounds', '4')
+    cpu_rounds = opt('--cpu-rounds', '2')
     cands = sys.argv[1:]
     players = cands + ['teacher']
     py = sys.executable
@@ -57,8 +58,8 @@ def main():
     gcmds = []
     for c in cands:
         w = os.path.join(RIG, c)
-        gcmds.append([py, os.path.join(RIG, 'gauntlet.py'), '2', 'all', '--weights', w, '--jitter', '25'])
-        gcmds.append([py, os.path.join(RIG, 'gauntlet.py'), '2', 'all', 'prefix=cpu4_c', '--weights', w,
+        gcmds.append([py, os.path.join(RIG, 'gauntlet.py'), cpu_rounds, 'all', '--weights', w, '--jitter', '25'])
+        gcmds.append([py, os.path.join(RIG, 'gauntlet.py'), cpu_rounds, 'all', 'prefix=cpu4_c', '--weights', w,
                       '--jitter', '25'])
     gouts = run_parallel(gcmds, par)
     gscore = {}

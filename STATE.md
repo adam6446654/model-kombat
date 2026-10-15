@@ -89,10 +89,16 @@ Position-filter error vs truth after the 2026-10-14 rewrite: facing wrong 0-5% (
   (prompt copy in `handoff/HANDOFF_PROMPT.md`). New helpers: `tools/setup_rig.py` (downloads and
   verifies BizHawk, smoke test), `rig/report.py` (league + both CPU gauntlets, ranked score),
   `tools/make_handoff.py`; `rig/rig.py` honours MK_ROM / MK_EMUHAWK and the Linux build (untested).
-  Results expected back by 2026-10-16 ~10:00 PKT as `model-kombat-results-*.zip`: merge its
+  Interim results due 2026-10-16 10:00 PKT (training keeps running), final cut-off 2026-10-17 09:00 PKT, each as `model-kombat-results-*.zip`: merge its
   rig/models into ours, read report_*.md, then run rig/report.py locally on the top candidates
   before deploying. (handoff/ also holds MUSE_PROMPT.md and model-kombat-cloud.zip from
   2026-10-14 that I did not create; left untouched.)
+- 2026-10-15 20:40: exploiter league added to `tools/ppo.py` (`--target-tag ppo2` trains an
+  exploiter against the newest ppo2 snapshots; `--league-tags expl` makes the main run train
+  against exploiter snapshots; rollout files and log lines are per tag; snapshots sorted
+  numerically). Tested: ppo2 + expl ran side by side for 3 iterations (ppo2 now at 115).
+  Per-instance emulator configs from `rig/bizhawk_config.ini` (Direct3D; set DispMethod 1 on
+  GPU-less machines, then the rig draws every 4th frame). Final handoff zip rebuilt.
 
 ## Next
 

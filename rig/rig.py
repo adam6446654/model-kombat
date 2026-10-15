@@ -8,6 +8,7 @@ RAM values, same derived flags, same dict shape). PRACTICE TOOL ONLY.
         raw = r.step(p1_mask, p2_mask, ['shot C:/x.png'])
 """
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -19,6 +20,7 @@ EMU_DIR = os.path.join(RIG, 'BizHawk')
 EMU = os.environ.get('MK_EMUHAWK') or (
     os.path.join(EMU_DIR, 'EmuHawk.exe') if os.name == 'nt' else os.path.join(EMU_DIR, 'EmuHawkMono.sh'))
 BRIDGE = os.path.join(RIG, 'bridge.lua')
+CONFIG_TEMPLATE = os.path.join(RIG, 'bizhawk_config.ini')   # tested settings (software drawing)
 STATES = os.path.join(RIG, 'states')
 SHOTS = os.path.join(RIG, 'shots')
 TRACES = os.path.join(RIG, 'traces')
@@ -84,6 +86,12 @@ class Rig(object):
         self.proc = None
         self.sock = None
         self.buf = b''
+        # software drawing (machines without Direct3D) is slow: draw every 4th frame only
+        try:
+            soft = '"DispMethod": 1' in open(CONFIG_TEMPLATE).read()
+        except OSError:
+            soft = False
+        self.first_cmds = ['skip 4'] if soft else []
 
     def __enter__(self):
         self.start()
@@ -97,7 +105,18 @@ class Rig(object):
         srv.bind(('127.0.0.1', 0))
         srv.listen(1)
         port = srv.getsockname()[1]
-        cmd = [EMU, '--lua=' + BRIDGE, '--socket_ip=127.0.0.1', '--socket_port=%d' % port, self.rom]
+        # Each emulator gets its own settings file: several instances sharing one
+        # config.ini corrupt it when they save on exit.
+        self.cfg = None
+        if os.path.exists(CONFIG_TEMPLATE):
+            cfg_dir = os.path.join(EMU_DIR, 'cfg')
+            os.makedirs(cfg_dir, exist_ok=True)
+            self.cfg = os.path.join(cfg_dir, 'config_%d_%d.ini' % (os.getpid(), port))
+            shutil.copy(CONFIG_TEMPLATE, self.cfg)
+        cmd = [EMU, '--lua=' + BRIDGE, '--socket_ip=127.0.0.1', '--socket_port=%d' % port]
+        if self.cfg:
+            cmd.append('--config=' + self.cfg)
+        cmd.append(self.rom)
         if EMU.endswith('.sh'):
             # Linux build (untested here): needs mono; without a display, run under Xvfb
             cmd = ['bash'] + cmd
@@ -139,6 +158,9 @@ class Rig(object):
         return [int(v) for v in self._recv().split(',')]
 
     def reply(self, m1=0, m2=0, cmds=()):
+        if self.first_cmds:
+            cmds = list(cmds) + self.first_cmds
+            self.first_cmds = []
         self._send('%d %d' % (m1, m2) + ''.join('|' + c for c in cmds))
 
     def step(self, m1=0, m2=0, cmds=()):
@@ -159,3 +181,8 @@ class Rig(object):
                     self.proc.wait(timeout=8)
                 except subprocess.TimeoutExpired:
                     self.proc.kill()
+            if getattr(self, 'cfg', None):
+                try:
+                    os.remove(self.cfg)
+                except OSError:
+                    pass

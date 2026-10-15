@@ -14,8 +14,10 @@ forgetting what it already does well. Snapshots are written to rig/models/ and
 join the league; the log goes to rig/models/ppo_log.txt.
 """
 import glob
+import json
 import os
 import random
+import re
 import subprocess
 import sys
 import time
@@ -124,8 +126,65 @@ def export(p, path, note):
 
 
 # ------------------------------------------------------------------ league
-def pick_jobs(rng, snaps, n_workers, rounds):
-    """One job list per worker: a mix of strong opponents on both sides."""
+def snapshots(tag):
+    """This tag's snapshot files, oldest first (numeric order), relative to rig/."""
+    found = []
+    for f in glob.glob(os.path.join(MODELS, tag + '_it*.py')):
+        m = re.search(r'_it(\d+)\.py$', f)
+        if m:
+            found.append((int(m.group(1)), os.path.relpath(f, RIG).replace(os.sep, '/')))
+    return [f for _, f in sorted(found)]
+
+
+def pick_jobs_exploit(rng, targets, n_workers, rounds):
+    """Exploiter: mostly the newest main-agent snapshots, a little general play."""
+    out = []
+    for w in range(n_workers):
+        jobs = []
+        for k in range(2):
+            u = rng.random()
+            side = rng.choice('12')
+            if u < 0.75 and targets:
+                job = 'vs_ryu_ryu:snap=%s:%s:%d' % (rng.choice(targets), side, rounds)
+            elif u < 0.88:
+                job = 'vs_ryu_ryu:teacher:%s:%d' % (side, rounds)
+            else:
+                job = '%s:none:1:%d' % (rng.choice(CPU + CPU4), rounds)
+            jobs.append(job)
+        out.append(jobs)
+    return out
+
+
+# Prioritised opponent sampling: within each kind of opponent, the ones this
+# agent wins least against get picked most (prioritised fictitious self-play).
+STATS = {}
+
+
+def opp_key(job):
+    """The opponent part of a job string (state + opponent, without side/rounds)."""
+    return ':'.join(job.split(':')[:2])
+
+
+def hard_pick(rng, jobs_for):
+    """jobs_for: list of (key, job). Weighted by (1 - win rate + 0.1)^2."""
+    ws = [(1.0 - STATS.get(k, 0.5) + 0.1) ** 2 for k, _ in jobs_for]
+    x = rng.random() * sum(ws)
+    for (k, j), w in zip(jobs_for, ws):
+        x -= w
+        if x <= 0:
+            return j
+    return jobs_for[-1][1]
+
+
+def record(job, wins, rounds):
+    k = opp_key(job)
+    for _ in range(rounds):
+        STATS[k] = 0.8 * STATS.get(k, 0.5) + 0.2 * (wins / float(rounds))
+
+
+def pick_jobs(rng, snaps, n_workers, rounds, rivals=()):
+    """One job list per worker: a mix of strong opponents on both sides.
+    `rivals` are snapshots of exploiter runs trained to beat this agent."""
     out = []
     for w in range(n_workers):
         jobs = []
@@ -133,26 +192,33 @@ def pick_jobs(rng, snaps, n_workers, rounds):
             u = rng.random()
             side = rng.choice('12')
             # every character matters: rivals need not pick Ryu
+            tail = ':%s:%d' % (side, rounds)
+            if rivals and rng.random() < 0.20:
+                jobs.append(hard_pick(rng, [('vs_ryu_ryu:snap=' + r, 'vs_ryu_ryu:snap=' + r + tail)
+                                            for r in rivals]))
+                continue
             if u < 0.22:
-                job = 'vs_ryu_ryu:teacher:%s:%d' % (side, rounds)
+                job = 'vs_ryu_ryu:teacher' + tail
             elif u < 0.45 and snaps:
-                job = 'vs_ryu_ryu:snap=%s:%s:%d' % (rng.choice(snaps[-6:]), side, rounds)
+                job = hard_pick(rng, [('vs_ryu_ryu:snap=' + r, 'vs_ryu_ryu:snap=' + r + tail)
+                                      for r in snaps[-6:]])
             elif u < 0.50:
-                job = 'vs_ryu_ryu:student:%s:%d' % (side, rounds)
+                job = 'vs_ryu_ryu:student' + tail
             elif u < 0.90:
-                job = '%s:none:1:%d' % (rng.choice(CPU + CPU4), rounds)
+                job = hard_pick(rng, [(c + ':none', '%s:none:1:%d' % (c, rounds)) for c in CPU + CPU4])
             else:
-                job = 'vs_ryu_ryu:sparring.%s:%s:%d' % (rng.choice(SPAR), side, rounds)
+                job = hard_pick(rng, [('vs_ryu_ryu:sparring.' + n, 'vs_ryu_ryu:sparring.' + n + tail)
+                                      for n in SPAR])
             jobs.append(job)
         out.append(jobs)
     return out
 
 
-def run_workers(params_path, job_lists, it):
+def run_workers(params_path, job_lists, it, tag='ppo'):
     procs = []
     outs = []
     for w, jobs in enumerate(job_lists):
-        out = os.path.join(MODELS, 'roll_%d.npz' % w)
+        out = os.path.join(MODELS, 'roll_%s_%d.npz' % (tag, w))
         if os.path.exists(out):
             os.remove(out)
         seed = it * 1000 + w
@@ -296,14 +362,21 @@ def main():
                 ys.append(d['y'].astype(np.int64))
         demo = (np.concatenate(Xs).astype(np.float64), np.concatenate(ys))
     st = {'t': 0}
-    snaps = sorted(os.path.relpath(f, RIG).replace('\\', '/')
-                   for f in glob.glob(os.path.join(MODELS, tag + '_it*.py')))
+    target_tag = opt('--target-tag', '')          # exploiter mode: train to beat this run
+    league_tags = [t for t in opt('--league-tags', '').split(',') if t]
     params_path = os.path.join(MODELS, tag + '_params.npz')
+    stats_path = os.path.join(MODELS, tag + '_opponents.json')
+    if os.path.exists(stats_path) and '--fresh' not in sys.argv:
+        STATS.update(json.load(open(stats_path)))
     for it in range(it0, it0 + iters):
         np.savez(params_path, eps=np.array(EPS), temp=np.array(TEMP), **p)
         t0 = time.time()
-        jobs = pick_jobs(rng, snaps, workers, rounds)
-        res = run_workers(params_path, jobs, it)
+        if target_tag:
+            jobs = pick_jobs_exploit(rng, snapshots(target_tag)[-2:], workers, rounds)
+        else:
+            rivals = [f for t in league_tags for f in snapshots(t)[-3:]]
+            jobs = pick_jobs(rng, snapshots(tag), workers, rounds, rivals)
+        res = run_workers(params_path, jobs, it, tag)
         if not res:
             log('iteration %d: no rollouts' % it)
             continue
@@ -325,6 +398,7 @@ def main():
             rounds_n += int(r['rounds'])
             ep_ret.append(float(r['R'].sum()) / max(1, int(r['rounds'])))
             for j, w in zip(jl, r['job_wins']):
+                record(j, int(w), int(j.split(':')[3]))
                 opp = j.split(':')[1]
                 key = 'cpu' if opp == 'none' else opp.split('=')[0].split('.')[0]
                 e = by_opp.setdefault(key, [0, 0])
@@ -334,17 +408,22 @@ def main():
                  'LOGP': np.concatenate(Ls), 'ADV': np.concatenate(Advs), 'RET': np.concatenate(Rets)}
         train_pi = it >= 2                      # first iterations: fit the value network only
         kl = update(p, batch, demo, st, LR, 1e-3, train_pi, nrng)
-        log('it %3d  steps %6d  won %2d/%2d  return/round %+.2f  kl %.4f  %.0fs  %s' % (
+        log(tag + ' it %3d  steps %6d  won %2d/%2d  return/round %+.2f  kl %.4f  %.0fs  %s' % (
             it, len(batch['A']), wins, rounds_n, np.mean(ep_ret), kl, time.time() - t0,
             ' '.join('%s %d/%d' % (k, v[0], v[1]) for k, v in sorted(by_opp.items()))))
         if it % 10 == 9:
             snap = os.path.join(MODELS, '%s_it%03d.py' % (tag, it + 1))
             export(p, snap, 'iteration %d' % (it + 1))
-            snaps.append(os.path.relpath(snap, RIG).replace('\\', '/'))
             log('snapshot ' + os.path.basename(snap))
         q = dict(p)
         q['iteration'] = np.array(it + 1)
         np.savez(resume, **q)
+        with open(stats_path, 'w') as fh:
+            json.dump(STATS, fh, indent=0, sort_keys=True)
+        if it % 10 == 9 and STATS:
+            hardest = sorted(STATS.items(), key=lambda kv: kv[1])[:5]
+            log(tag + ' hardest opponents: ' + ', '.join('%s %.0f%%' % (k.split(':', 1)[-1] if 'snap' in k
+                                                                        else k, 100 * v) for k, v in hardest))
 
 
 if __name__ == '__main__':
