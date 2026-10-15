@@ -180,3 +180,17 @@ RuntimeError: the emulator never connected (did the Lua bridge start?)
 15:32:25 snapshot ppo2_it140.py
 15:32:51 it 140  steps   6540  won  4/ 4  return/round +5.55  kl -0.0004  26s  cpu 3/3 sparring 1/1
 15:33:26 it 141  steps   8467  won  2/ 4  return/round +1.70  kl 0.0012  35s  cpu 0/1 snap 1/2 sparring 1/1
+
+[2026-10-15T20:33:28.497751+05:00] /workspace/model-kombat/.venv/bin/python /workspace/model-kombat/tools/ppo.py --tag ppo2 --temp 0.4 --eps 0.02 --lr 2e-4 --workers 2 --iters 10
+15:33:28 resumed ppo2 at iteration 142
+15:34:01 it 142  steps   7577  won  1/ 4  return/round -3.12  kl 0.0004  32s  cpu 1/1 snap 0/1 student 0/1 teacher 0/1
+15:34:34 it 143  steps   8553  won  3/ 4  return/round +2.82  kl -0.0009  34s  snap 1/2 sparring 1/1 teacher 1/1
+15:35:02 it 144  steps   7447  won  3/ 4  return/round +2.52  kl 0.0001  28s  cpu 1/1 sparring 1/1 teacher 1/2
+15:35:31 it 145  steps   7798  won  3/ 4  return/round +2.90  kl 0.0012  29s  cpu 0/1 snap 1/1 sparring 2/2
+15:36:03 it 146  steps   8091  won  1/ 4  return/round -0.49  kl -0.0000  32s  cpu 0/3 snap 1/1
+15:36:45 it 147  steps   9906  won  0/ 4  return/round -1.89  kl 0.0015  42s  cpu 0/2 snap 0/2
+15:37:25 it 148  steps  10113  won  1/ 4  return/round -1.63  kl 0.0006  41s  cpu 0/1 snap 0/1 student 1/2
+15:37:54 it 149  steps   6906  won  2/ 4  return/round +1.22  kl 0.0004  29s  cpu 0/1 sparring 2/2 teacher 0/1
+15:37:54 snapshot ppo2_it150.py
+15:38:20 it 150  steps   6754  won  3/ 4  return/round +2.95  kl 0.0002  26s  cpu 2/3 sparring 1/1
+15:39:00 it 151  steps   8256  won  2/ 4  return/round +1.13  kl 0.0057  39s  cpu 1/1 snap 0/2 sparring 1/1
