@@ -211,8 +211,8 @@ same checkpoint for scheduled evaluation and continued training; no reset.
 ## Cloud continuation supervisor
 
 Started: 2026-10-15T21:40:04.940829+05:00
-Updated: 2026-10-16T09:24:28.953826+05:00
-State: training chunk completed
+Updated: 2026-10-16T10:53:24.052843+05:00
+State: periodic evaluation completed
 Machine: Debian 13 x86_64 / Python 3.12 / 4 allocated CPUs
 Workers: 2
 Checkpoint: ppo2 iteration 716 (original handoff iteration 112)
@@ -238,44 +238,44 @@ remains active. A future task must restore the saved private branch checkpoint.
 <!-- cloud-package-state -->
 ## Latest packaged state
 
-Packaged: 2026-10-16T08:33:03.759541+05:00
+Packaged: 2026-10-16T10:53:24.087230+05:00
 Machine: Linux-6.18.44-x86_64-with-glibc2.41
 Available CPUs: 4
-ppo2 iteration: 616
+ppo2 iteration: 716
 
 Session start/stop times and interruptions: rig/models/cloud_sessions.jsonl
 
-Cloud PPO time: 32.4 seconds/iteration across 504 updates; latest ten: 30.3 seconds/iteration.
+Cloud PPO time: 32.1 seconds/iteration across 604 updates; latest ten: 29.8 seconds/iteration.
 
 Latest hardest-opponent observations:
 
-01:48:59 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c6:none 0%, cpu_c1:none 9%, cpu_c11:none 10%, snap=models/ppo2_it290.py 15%
-01:54:09 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c11:none 6%, cpu_c1:none 7%, snap=models/ppo2_it290.py 15%, cpu_c6:none 16%
-01:59:29 ppo2 hardest opponents: cpu_c8:none 0%, cpu4_c9:none 13%, cpu_c9:none 14%, snap=models/ppo2_it290.py 15%, cpu_c4:none 17%
+04:11:44 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c6:none 0%, cpu_c9:none 1%, cpu_c4:none 14%, snap=models/ppo2_it290.py 15%
+04:16:50 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c9:none 1%, cpu_c7:none 13%, cpu_c4:none 14%, snap=models/ppo2_it290.py 15%
+04:21:27 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c9:none 0%, cpu_c6:none 7%, snap=models/ppo2_it660.py 11%, cpu_c4:none 14%
 
-Latest report: rig/models/report_20261016_083303.md
+Latest report: rig/models/report_20261016_105323.md
 
 | rank | model | score | league | hardest CPU | default CPU |
 |---|---|---|---|---|---|
-| 1 | ppo2_it610 | 0.669 | 39/64 | 11/24 | 24/24 |
-| 2 | ppo2_it290 | 0.661 | 42/64 | 11/24 | 21/24 |
-| 3 | ppo2_it590 | 0.643 | 41/64 | 10/24 | 21/24 |
-| 4 | ppo2_it390 | 0.628 | 39/64 | 9/24 | 22/24 |
-| 5 | ppo2_it600 | 0.617 | 39/64 | 9/24 | 21/24 |
-| 6 | ppo2_it060 | 0.573 | 32/64 | 10/24 | 21/24 |
-| 7 | ppo2_it020 | 0.529 | 21/64 | 17/24 | 18/24 |
-| 8 | w_dg2_64 | 0.448 | 16/64 | 10/24 | 21/24 |
+| 1 | ppo2_it610 | 0.724 | 46/64 | 11/24 | 24/24 |
+| 2 | ppo2_it710 | 0.698 | 40/64 | 16/24 | 21/24 |
+| 3 | ppo2_it290 | 0.685 | 45/64 | 11/24 | 21/24 |
+| 4 | ppo2_it690 | 0.612 | 33/64 | 12/24 | 22/24 |
+| 5 | ppo2_it700 | 0.576 | 35/64 | 11/24 | 18/24 |
+| 6 | ppo2_it060 | 0.565 | 31/64 | 10/24 | 21/24 |
+| 7 | ppo2_it020 | 0.536 | 22/64 | 17/24 | 18/24 |
+| 8 | w_dg2_64 | 0.464 | 18/64 | 10/24 | 21/24 |
 
-Top three: ppo2_it610, ppo2_it290, ppo2_it590
+Top three: ppo2_it610, ppo2_it710, ppo2_it290
 
-ppo2_it610 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 39/64 vs 21/64; hardest CPU 11/24 vs 17/24.
+ppo2_it610 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 46/64 vs 22/64; hardest CPU 11/24 vs 17/24.
 
-ppo2_it290 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 42/64 vs 21/64; hardest CPU 11/24 vs 17/24.
+ppo2_it710 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 40/64 vs 22/64; hardest CPU 16/24 vs 17/24.
 
-ppo2_it590 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 41/64 vs 21/64; hardest CPU 10/24 vs 17/24.
+ppo2_it290 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 45/64 vs 22/64; hardest CPU 11/24 vs 17/24.
 
-ppo2_it390 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 39/64 vs 21/64; hardest CPU 9/24 vs 17/24.
+ppo2_it690 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 33/64 vs 22/64; hardest CPU 12/24 vs 17/24.
 
-ppo2_it600 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 39/64 vs 21/64; hardest CPU 9/24 vs 17/24.
+ppo2_it700 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 35/64 vs 22/64; hardest CPU 11/24 vs 17/24.
 
-ppo2_it060 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 32/64 vs 21/64; hardest CPU 10/24 vs 17/24.
+ppo2_it060 shows a league/hardest-CPU tradeoff against ppo2_it020 in this report: league 31/64 vs 22/64; hardest CPU 10/24 vs 17/24.
