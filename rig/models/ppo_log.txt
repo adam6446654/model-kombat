@@ -714,3 +714,16 @@ RuntimeError: the emulator never connected (did the Lua bridge start?)
 01:24:22 ppo2 it 543  steps  10272  won  2/ 4  return/round +0.14  kl 0.0007  36s  cpu 0/1 snap 1/2 sparring 1/1
 01:24:53 ppo2 it 544  steps   8004  won  2/ 4  return/round -0.53  kl 0.0003  30s  cpu 2/3 student 0/1
 01:25:28 ppo2 it 545  steps   9435  won  1/ 4  return/round -0.72  kl 0.0005  35s  cpu 0/1 snap 0/1 student 0/1 teacher 1/1
+01:25:30 resumed ppo2 at iteration 546
+01:26:04 ppo2 it 546  steps   9675  won  2/ 4  return/round +0.09  kl 0.0008  34s  cpu 1/1 snap 0/1 student 0/1 teacher 1/1
+01:26:36 ppo2 it 547  steps   9231  won  2/ 4  return/round +0.17  kl 0.0003  32s  cpu 2/2 snap 0/1 teacher 0/1
+01:27:11 ppo2 it 548  steps  10536  won  2/ 4  return/round -0.17  kl 0.0003  34s  cpu 1/2 snap 0/1 teacher 1/1
+01:27:38 ppo2 it 549  steps   8504  won  2/ 4  return/round +0.52  kl 0.0007  27s  cpu 0/2 sparring 2/2
+01:27:38 snapshot ppo2_it550.py
+01:27:38 ppo2 hardest opponents: cpu_c8:none 0%, cpu_c6:none 0%, cpu_c9:none 2%, cpu_c3:none 11%, snap=models/ppo2_it290.py 15%
+01:28:03 ppo2 it 550  steps   7873  won  4/ 4  return/round +4.43  kl 0.0004  25s  cpu 1/1 snap 1/1 sparring 2/2
+01:28:36 ppo2 it 551  steps   9857  won  0/ 4  return/round -2.97  kl 0.0009  33s  cpu 0/2 teacher 0/2
+01:29:02 ppo2 it 552  steps   7895  won  1/ 4  return/round -1.63  kl 0.0006  27s  cpu 0/3 teacher 1/1
+01:29:37 ppo2 it 553  steps   9602  won  2/ 4  return/round -0.65  kl 0.0004  35s  cpu 0/1 snap 2/2 sparring 0/1
+01:30:14 ppo2 it 554  steps  10145  won  2/ 4  return/round +0.46  kl 0.0008  37s  cpu 2/3 student 0/1
+01:30:46 ppo2 it 555  steps   8996  won  2/ 4  return/round -0.20  kl 0.0005  32s  cpu 0/1 snap 0/1 student 1/1 teacher 1/1
