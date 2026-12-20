@@ -1,5 +1,3 @@
-> **Cloud continuation:** start with [CLOUD.md](CLOUD.md) and [CLOUD_TASK.md](CLOUD_TASK.md). The archive below contains older design notes; the current submission is the trained neural policy described in STATE.md.
-
 # Model Kombat agent
 
 Street Fighter II agent for NaSCon'26 Model Kombat. Built against the NaSCon'18
@@ -37,8 +35,8 @@ python rig/aa_report.py          # how each jump in the newest trace was handled
 python rig/hurt_report.py        # what was happening each time the agent got hit
 ```
 
-The emulator window opens on the desktop while a run is in progress. `STATE.md` lists what the
-rig has established and what is still unmeasured.
+The emulator window opens on the desktop while a run is in progress.
+
 
 ## Check it without the emulator
 
